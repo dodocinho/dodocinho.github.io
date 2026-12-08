@@ -1,0 +1,27 @@
+.proverb {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-pink);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.proverb__text {
+  min-width: 0;
+}
+
+.proverb:hover {
+  color: var(--color-cyan);
+}
+
+.proverb:focus-visible {
+  outline-offset: -2px;
+}

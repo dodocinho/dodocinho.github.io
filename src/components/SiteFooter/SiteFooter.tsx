@@ -1,6 +1,8 @@
+import { useLocale } from "../../i18n/useLocale";
 import "./SiteFooter.css";
 
 export default function SiteFooter() {
+  const { messages } = useLocale();
   return (
     <footer className="site-footer">
       <p className="site-footer__terminal">
@@ -8,7 +10,7 @@ export default function SiteFooter() {
         <span className="site-footer__cursor" aria-hidden="true">▌</span>
       </p>
       <p className="site-footer__signature">
-        Feito com carinho e robôs [devidamente] monitorados
+        {messages.footer}
       </p>
     </footer>
   );

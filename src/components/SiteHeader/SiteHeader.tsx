@@ -1,19 +1,21 @@
+import { useLocale } from "../../i18n/useLocale";
 import GlitchLogo from "../GlitchLogo/GlitchLogo";
 import "./SiteHeader.css";
 
 export default function SiteHeader() {
+  const { messages } = useLocale();
   return (
     <header className="site-header">
       <GlitchLogo />
       <div className="site-header__identity">
         <p className="site-header__name">Dodô Carreira</p>
-        <h1 className="site-header__title">Código - visuais - brisas</h1>
+        <h1 className="site-header__title">{messages.header.tagline}</h1>
       </div>
       <div className="site-header__system">
-        <span>Sistema operacional</span>
-        <span className="site-header__location">Brasil · UTC−03</span>
+        <span>{messages.header.system}</span>
+        <span className="site-header__location">{messages.header.location}</span>
       </div>
-      <div className="site-header__edition" aria-label="D/OS, volume 002">
+      <div className="site-header__edition" aria-label={messages.header.edition}>
         <span>D/OS</span>
         <span className="site-header__volume">Vol. 002</span>
       </div>

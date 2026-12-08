@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "../../i18n/useLocale";
 import "./GlitchLogo.css";
 
 type Tone = "pink" | "blue";
@@ -8,6 +9,7 @@ const opposite = (tone: Tone): Tone => tone === "pink" ? "blue" : "pink";
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 export default function GlitchLogo() {
+  const { messages } = useLocale();
   const [tone, setTone] = useState<Tone>("pink");
   const [glitch, setGlitch] = useState<Glitch | null>(null);
   const [visible, setVisible] = useState(() => !document.hidden);
@@ -73,8 +75,8 @@ export default function GlitchLogo() {
       data-tone={tone}
       data-strength={glitch?.strength}
       onClick={changeColor}
-      aria-label="Logo de Dodô: alternar rosa e azul"
-      title="Clique para trocar a cor"
+      aria-label={messages.logo.label}
+      title={messages.logo.hint}
     >
       {/* A chave reinicia só os recortes; o botão mantém o foco. */}
       <span className="glitch-logo__art" key={glitch?.id ?? "idle"} aria-hidden="true">

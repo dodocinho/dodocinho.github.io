@@ -14,6 +14,24 @@
   background: var(--color-background);
 }
 
-.portfolio-content {
+.portfolio-workspace {
+  display: grid;
+  grid-template-columns: 254px minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 16px;
   flex: 1;
+  padding: 18px 16px;
+}
+
+.portfolio-content {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .portfolio-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 12px;
+  }
 }

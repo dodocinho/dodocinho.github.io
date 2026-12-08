@@ -1,0 +1,156 @@
+.project-directory {
+  --tree-line: #2c414b;
+  --tree-row-height: 35px;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  font-size: 0.75rem;
+}
+
+.project-directory__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 35px;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-cyan);
+}
+
+.project-directory__header h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.project-directory__icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.project-directory__toggle {
+  display: none;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-pink);
+  text-transform: uppercase;
+}
+
+.project-directory__path {
+  margin: 0;
+  padding: 14px 12px 9px;
+  color: var(--color-pink);
+}
+
+.project-tree,
+.project-tree__children {
+  list-style: none;
+  margin: 0;
+}
+
+.project-tree {
+  padding: 0 8px 12px;
+}
+
+.project-tree__children {
+  margin-left: 9px;
+  padding-left: 11px;
+}
+
+.project-tree li {
+  position: relative;
+}
+
+.project-tree__children > li::before,
+.project-tree__children > li::after {
+  position: absolute;
+  left: -11px;
+  content: "";
+  background: var(--tree-line);
+  pointer-events: none;
+}
+
+.project-tree__children > li::before {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.project-tree__children > li:last-child::before {
+  bottom: auto;
+  height: calc(var(--tree-row-height) / 2);
+}
+
+.project-tree__children > li::after {
+  top: calc(var(--tree-row-height) / 2);
+  width: 10px;
+  height: 1px;
+}
+
+.project-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--tree-row-height);
+  padding: 6px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.project-tree__row:hover {
+  background: #7cfef00c;
+  color: var(--color-cyan);
+}
+
+/* A seleção ocupa o mesmo espaço: não altera bordas, recuos ou peso da fonte. */
+.project-tree__row[aria-current="true"] {
+  background: #7cfef014;
+  box-shadow: inset 2px 0 var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.project-tree__row:focus-visible {
+  outline-offset: -2px;
+}
+
+.project-tree__branch {
+  color: var(--color-muted);
+}
+
+.project-tree__chevron {
+  flex: 0 0 9px;
+  color: var(--color-pink);
+}
+
+.project-tree__id {
+  flex: 0 0 3ch;
+  color: var(--color-pink);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-tree__filename {
+  min-width: 0;
+}
+
+.project-directory__footer {
+  padding: 4px 10px;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (max-width: 760px) {
+  .project-directory { --tree-row-height: 42px; }
+  .project-directory__toggle { display: block; min-height: 32px; }
+  .project-directory[data-expanded="false"] .project-directory__content { display: none; }
+}
+
+@media (pointer: coarse) {
+  .project-directory { --tree-row-height: 44px; }
+  .project-directory__toggle { min-height: 44px; }
+}
