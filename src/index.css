@@ -1,75 +1,49 @@
 :root {
-  font-family: Helvetica, Arial, "Helvetica Neue", sans-serif;
-  line-height: 1.6;
-  font-weight: 300;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  font-family: "IBM Plex Mono", "Courier New", monospace;
   font-synthesis: none;
+  font-weight: 400;
+  line-height: 1.5;
+  color-scheme: dark;
+  color: var(--color-text);
+  background: var(--color-background);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-primary: #5f4bb6;
-  --color-secondary: #ff99c9;
-  --color-background: #30332e;
-  --color-text: #fff8f0;
-  --color-accent: #7cfef0;
+  --color-background: #070d13;
+  --color-surface: #0b131b;
+  --color-line: #23343e;
+  --color-text: #c1d7dc;
+  --color-muted: #829da5;
+  --color-pink: #ff99c9;
+  --color-cyan: #7cfef0;
+  --color-blue: #72dcff;
 }
 
-a {
-  font-weight: 500;
-  color: var(--color-primary);
-  text-decoration: inherit;
-  font-weight: 600;
-}
-a:hover {
-  color: var(--color-secondary);
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
-  min-height: 100vh;
+  min-height: 100svh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-pink);
+  outline-offset: 5px;
 }

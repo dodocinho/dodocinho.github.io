@@ -1,0 +1,105 @@
+.glitch-logo {
+  --logo-color: var(--color-pink);
+  --glitch-shift: 3px;
+  --glitch-jump: 1px;
+  --glitch-duration: 480ms;
+  display: block;
+  flex: none;
+  width: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 0;
+}
+
+.glitch-logo[data-tone="blue"] {
+  --logo-color: var(--color-blue);
+}
+
+.glitch-logo[data-strength="strong"] {
+  --glitch-shift: 11px;
+  --glitch-jump: 3px;
+  --glitch-duration: 840ms;
+}
+
+.glitch-logo__art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 472 / 465;
+  isolation: isolate;
+  filter: drop-shadow(0.3px 0 0 var(--logo-color))
+    drop-shadow(-0.3px 0 0 var(--logo-color))
+    drop-shadow(0 0.3px 0 var(--logo-color))
+    drop-shadow(0 -0.3px 0 var(--logo-color));
+}
+
+/* Só os traços do PNG recebem cor; o fundo permanece transparente. */
+.glitch-logo__art > span {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  -webkit-mask: url("/vjdodologoalpha.png") center / contain no-repeat;
+  mask: url("/vjdodologoalpha.png") center / contain no-repeat;
+}
+
+.glitch-logo__ink { background: var(--logo-color); }
+.glitch-logo__echo { opacity: 0; }
+.glitch-logo__echo--pink { background: var(--color-pink); }
+.glitch-logo__echo--blue { background: var(--color-blue); }
+
+.glitch-logo[data-strength] .glitch-logo__ink {
+  animation: logo-jitter var(--glitch-duration) steps(1, end);
+}
+
+.glitch-logo[data-strength] .glitch-logo__echo--pink {
+  animation: logo-slice-pink var(--glitch-duration) steps(1, end);
+}
+
+.glitch-logo[data-strength] .glitch-logo__echo--blue {
+  animation: logo-slice-blue var(--glitch-duration) steps(1, end);
+}
+
+@keyframes logo-jitter {
+  0%, 100% { transform: none; }
+  18% { transform: translateX(calc(-1 * var(--glitch-jump))); }
+  32% { transform: translateX(var(--glitch-jump)); }
+  48% { transform: none; }
+  64% { transform: translate(var(--glitch-jump), -1px); }
+  78% { transform: none; }
+}
+
+@keyframes logo-slice-pink {
+  0%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  12% { opacity: 0.85; transform: translateX(var(--glitch-shift)); clip-path: inset(12% 0 62%); }
+  36% { opacity: 0.65; transform: translateX(calc(-1 * var(--glitch-shift))); clip-path: inset(57% 0 25%); }
+  58% { opacity: 0.8; transform: translateX(var(--glitch-shift)); clip-path: inset(76% 0 6%); }
+  80% { opacity: 0; }
+}
+
+@keyframes logo-slice-blue {
+  0%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+  18% { opacity: 0.8; transform: translateX(calc(-1 * var(--glitch-shift))); clip-path: inset(36% 0 39%); }
+  42% { opacity: 0.7; transform: translateX(var(--glitch-shift)); clip-path: inset(5% 0 76%); }
+  66% { opacity: 0.85; transform: translateX(calc(-1 * var(--glitch-shift))); clip-path: inset(64% 0 16%); }
+  84% { opacity: 0; }
+}
+
+@media (max-width: 760px) {
+  .glitch-logo { width: 72px; }
+}
+
+@media (max-width: 420px) {
+  .glitch-logo { width: 65px; }
+}
+
+@media (max-width: 360px) {
+  .glitch-logo { width: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-logo[data-strength] .glitch-logo__art > span { animation: none; }
+  .glitch-logo__echo { display: none; }
+}
