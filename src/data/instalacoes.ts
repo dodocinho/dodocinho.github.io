@@ -1,31 +1,14 @@
 import { projects } from "./portfolio";
-import type { Locale } from "../i18n/messages";
+import type { TextoProjeto, MidiaProjeto } from "./midias";
 
 export type ProjetoInstalacao = Extract<(typeof projects)[number], { category: "instalacoes" }>;
-export type TextoInstalacao = { pt: string; en?: string; es?: string };
-
-type RegistroBase = {
-  id: string;
-  src: string;
-  textoAlternativo: TextoInstalacao;
-  legenda?: TextoInstalacao;
-  creditos?: TextoInstalacao;
-};
-export type MidiaInstalacao =
-  | (RegistroBase & { tipo: "foto" })
-  | (RegistroBase & {
-      tipo: "video";
-      poster?: string;
-      legendas?: { src: string; idioma: string; titulo: string }[];
-    });
-
 export type ConteudoInstalacao = {
   ano: string | null;
   espaco: string | null;
-  participacao: TextoInstalacao | null;
-  creditos: TextoInstalacao | null;
-  descricao: TextoInstalacao[];
-  midias: MidiaInstalacao[];
+  participacao: TextoProjeto | null;
+  creditos: TextoProjeto | null;
+  descricao: TextoProjeto[];
+  midias: MidiaProjeto[];
 };
 
 export const instalacoes = projects.filter((projeto): projeto is ProjetoInstalacao => projeto.category === "instalacoes");
@@ -39,7 +22,3 @@ export const conteudosInstalacoes: Record<ProjetoInstalacao["slug"], ConteudoIns
   arterias: { ano: null, espaco: null, participacao: null, creditos: null, descricao: [], midias: [] },
   "corpo-expandido": { ano: null, espaco: null, participacao: null, creditos: null, descricao: [], midias: [] },
 };
-
-export function textoInstalacao(texto: TextoInstalacao, locale: Locale) {
-  return texto[locale] ?? texto.pt;
-}

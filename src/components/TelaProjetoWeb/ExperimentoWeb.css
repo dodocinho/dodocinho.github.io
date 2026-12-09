@@ -1,0 +1,12 @@
+.web-experiment__frame { display: block; width: 100%; height: 100%; border: 0; background: #070d13; }
+.web-experiment__controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 9px 10px; border-top: 1px solid var(--color-line); font-size: 0.6875rem; }
+.web-experiment__controls > div { display: flex; gap: 6px; }
+.web-experiment__controls button, .web-experiment__controls a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid #35505a; background: transparent; color: var(--color-muted); font: inherit; text-decoration: none; }
+.web-experiment__controls button:hover, .web-experiment__controls a:hover { color: var(--color-cyan); border-color: var(--color-cyan); }
+.web-experiment__gate { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 24px; text-align: center; background: linear-gradient(135deg,#11233266,transparent), repeating-linear-gradient(90deg,transparent 0 49px,#7cfef008 50px), repeating-linear-gradient(0deg,transparent 0 49px,#7cfef008 50px); }
+.web-experiment__mark { display: grid; place-items: center; width: 74px; height: 64px; margin-bottom: 24px; border: 1px dashed #48636f; color: var(--color-pink); font: 25px "Space Grotesk", sans-serif; }
+.web-experiment__gate h3 { margin: 0 0 10px; color: #e2eceb; font: 500 1.5rem "Space Grotesk", sans-serif; }
+.web-experiment__gate p { max-width: 40ch; margin: 0; color: var(--color-muted); font-size: 0.8125rem; line-height: 1.8; }
+.web-experiment__gate button { margin-top: 24px; padding: 11px 18px; border: 0; background: var(--color-cyan); color: #071116; font-size: 0.8125rem; }
+.web-experiment__gate button:hover { background: var(--color-pink); }
+@media (pointer: coarse) { .web-experiment__controls button, .web-experiment__controls a { min-height: 44px; } }

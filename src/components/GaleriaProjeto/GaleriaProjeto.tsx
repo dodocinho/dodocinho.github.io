@@ -1,13 +1,14 @@
 import { useState } from "react";
-import type { MidiaInstalacao, ProjetoInstalacao } from "../../data/instalacoes";
+import type { MidiaProjeto } from "../../data/midias";
 import { useLocale } from "../../i18n/useLocale";
 import TelaExperimento from "../TelaExperimento/TelaExperimento";
-import RegistroInstalacao from "./RegistroInstalacao";
+import RegistroProjeto from "./RegistroProjeto";
+import "./GaleriaProjeto.css";
 
 type Filtro = "todos" | "foto" | "video";
-type GaleriaInstalacaoProps = { projeto: ProjetoInstalacao; midias: MidiaInstalacao[] };
+type GaleriaProjetoProps = { projeto: { id: string }; midias: MidiaProjeto[]; descricaoVazia?: string };
 
-export default function GaleriaInstalacao({ projeto, midias }: GaleriaInstalacaoProps) {
+export default function GaleriaProjeto({ projeto, midias, descricaoVazia }: GaleriaProjetoProps) {
   const { messages } = useLocale();
   const texto = messages.installation;
   const [filtro, setFiltro] = useState<Filtro>("todos");
@@ -22,8 +23,8 @@ export default function GaleriaInstalacao({ projeto, midias }: GaleriaInstalacao
       title={`${texto.records} / ${projeto.id}`}
       status={atual ? `${numero(indice + 1)} / ${numero(registros.length)} · ${texto.records}` : texto.preparing}
       controls={
-        <div className="installation-gallery__controls">
-          <div className="installation-gallery__filters" role="group" aria-label={texto.filter}>
+        <div className="project-gallery__controls">
+          <div className="project-gallery__filters" role="group" aria-label={texto.filter}>
             {(["todos", "foto", "video"] as const).map(tipo => (
               <button type="button" key={tipo} aria-pressed={filtro === tipo}
                 onClick={() => { setFiltro(tipo); setIndice(0); }}>
@@ -32,13 +33,13 @@ export default function GaleriaInstalacao({ projeto, midias }: GaleriaInstalacao
             ))}
           </div>
           {registros.length > 1 && (
-            <div className="installation-gallery__arrows">
+            <div className="project-gallery__arrows">
               <button type="button" aria-label={texto.previousRecord} onClick={() => setIndice((indice + registros.length - 1) % registros.length)}>←</button>
               <button type="button" aria-label={texto.nextRecord} onClick={() => setIndice((indice + 1) % registros.length)}>→</button>
             </div>
           )}
           {registros.length > 1 && (
-            <div className="installation-gallery__index" role="group" aria-label={texto.chooseRecord}>
+            <div className="project-gallery__index" role="group" aria-label={texto.chooseRecord}>
               {registros.map((midia, i) => (
                 <button type="button" key={midia.id} aria-pressed={i === indice}
                   aria-label={`${texto.viewRecord} ${numero(i + 1)} · ${texto.filters[midia.tipo]}`}
@@ -51,12 +52,12 @@ export default function GaleriaInstalacao({ projeto, midias }: GaleriaInstalacao
         </div>
       }
     >
-      {atual ? <RegistroInstalacao key={`${atual.id}:${atual.src}`} midia={atual} /> : (
-        <div className="installation-gallery__empty">
-          <span className="installation-gallery__file" aria-hidden="true">{projeto.id}</span>
+      {atual ? <RegistroProjeto key={`${atual.id}:${atual.src}`} midia={atual} /> : (
+        <div className="project-gallery__empty">
+          <span className="project-gallery__file" aria-hidden="true">{projeto.id}</span>
           <h3>{vazio}</h3>
-          <p>{texto.emptyDescription}</p>
-          <div className="installation-gallery__formats" aria-hidden="true">
+          <p>{descricaoVazia ?? texto.emptyDescription}</p>
+          <div className="project-gallery__formats" aria-hidden="true">
             <span>{texto.filters.foto}</span><span>{texto.filters.video}</span><span>{texto.texts}</span>
           </div>
         </div>

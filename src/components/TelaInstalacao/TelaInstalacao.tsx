@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import { conteudosInstalacoes, instalacoes, type ProjetoInstalacao } from "../../data/instalacoes";
 import { useLocale } from "../../i18n/useLocale";
-import GaleriaInstalacao from "./GaleriaInstalacao";
+import GaleriaProjeto from "../GaleriaProjeto/GaleriaProjeto";
 import FichaInstalacao from "./FichaInstalacao";
 import "./TelaInstalacao.css";
 
@@ -34,7 +34,7 @@ export default function TelaInstalacao({ projeto, onSelect }: TelaInstalacaoProp
         </h2>
         <p className="installation__subtitle">{texto.kind}{conteudo.espaco && <> <span aria-hidden="true">·</span> {conteudo.espaco}</>}</p>
       </header>
-      <GaleriaInstalacao key={projeto.slug} projeto={projeto} midias={conteudo.midias} />
+      <GaleriaProjeto key={projeto.slug} projeto={projeto} midias={conteudo.midias} />
       <FichaInstalacao conteudo={conteudo} />
       <nav className="installation__navigation" aria-label={texto.navigation}>
         <button type="button" onClick={() => onSelect(anterior.slug)}>

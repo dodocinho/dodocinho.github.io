@@ -38,6 +38,65 @@ const pt = {
     fullscreen: "Tela cheia",
     exitFullscreen: "Sair da tela cheia",
   },
+  digital: {
+    github: "Código e documentação no GitHub"
+  },
+  software: {
+    subtitle: "Controladora de brisas · software audiovisual",
+    description: "Uma controladora para misturar imagens de webcams, Kinect, vídeos e fotos. Cada brisa é uma camada visual: as camadas podem ser combinadas, reordenadas e transformadas com transparência, shaders e animações.",
+    emptyDescription: "Este espaço reúne registros da interface e das brisas criadas com a controladora."
+  },
+  web: {
+    experiment: "Experimento web",
+    restart: "Reiniciar",
+    stop: "Encerrar",
+    openTab: "Abrir em nova aba",
+    start: "Iniciar",
+    cameraTitle: "Imagem em transformação",
+    cameraHint: "Este experimento usa a câmera. Ao iniciar, seu navegador poderá pedir permissão.",
+    startHint: "Abra o experimento para explorar e brincar com a imagem.",
+    status: {
+      waiting: "Aguardando início do experimento",
+      loading: "Abrindo experimento…",
+      open: "Experimento aberto · use tela cheia para explorar",
+      slow: "Demorou para abrir? Tente reiniciar ou abrir em nova aba.",
+      error: "Não foi possível abrir. Tente reiniciar ou abrir em nova aba."
+    },
+    projects: {
+      shaderslab: {
+        subtitle: "Câmera, shaders e processamento visual",
+        description: "Explore efeitos de imagem em tempo real. Para usar a câmera, inicie o experimento e autorize o acesso no navegador."
+      },
+      vegas: {
+        subtitle: "Shaders · geometria · interação",
+        description: "Um laboratório visual para explorar shaders e controlar a imagem em tempo real."
+      }
+    }
+  },
+  profile: {
+    github: "Meu trabalho no GitHub",
+    contactLabel: "Fale com Dodô",
+    about: {
+      label: "Sobre Dodô",
+      path: "SOBRE / DODÔ CARREIRA",
+      titleStart: "Oiê,",
+      titleAccent: "aqui é Dodô.",
+      subtitle: "Artista multimídia, VJ e cientista da computação.",
+      heading: "Matemática, imagem e poéticas digitais.",
+      "paragraph1": "Trabalho com projeção, interação e performance. Na minha pesquisa, som, números e cores se misturam em instalações e experiências visuais.",
+      "paragraph2": "Gosto de experimentar com programação e criar coisas com que as pessoas possam interagir e brincar. Aqui reúno esses trabalhos, ferramentas e brisas em processo."
+    },
+    contact: {
+      label: "Contato",
+      path: "CONTATO / CANAL ABERTO",
+      titleStart: "Bora criar",
+      titleAccent: "algo juntes?",
+      subtitle: "Me chama para conversar sobre um projeto, uma apresentação ou uma ideia que ainda está tomando forma.",
+      heading: "Me chamo Dodô Carreira.",
+      "paragraph1": "Sou artista multimídia, VJ e cientista da computação. Exploro as interações entre matemática, imagem e poéticas digitais.",
+      "paragraph2": "Trabalho com projeção, interação e performance, misturando som, números e cores. Me interessa criar experiências que convidem as pessoas a explorar e brincar."
+    }
+  },
   installation: {
     kind: "Instalação",
     records: "Registros",
@@ -137,6 +196,65 @@ const en: typeof pt = {
     fullscreen: "Fullscreen",
     exitFullscreen: "Exit fullscreen",
   },
+  digital: {
+    github: "Code and documentation on GitHub"
+  },
+  software: {
+    subtitle: "Brisas controller · audiovisual software",
+    description: "A controller for mixing images from webcams, Kinect, videos and photos. Each brisa is a visual layer: layers can be combined, reordered and transformed with transparency, shaders and animations.",
+    emptyDescription: "This space brings together images of the interface and visuals created with the controller."
+  },
+  web: {
+    experiment: "Web experiment",
+    restart: "Restart",
+    stop: "Stop",
+    openTab: "Open in a new tab",
+    start: "Start",
+    cameraTitle: "Image in transformation",
+    cameraHint: "This experiment uses the camera. When you start, your browser may ask for permission.",
+    startHint: "Open the experiment to explore and play with the image.",
+    status: {
+      waiting: "Waiting to start the experiment",
+      loading: "Opening experiment…",
+      open: "Experiment open · use fullscreen to explore",
+      slow: "Taking a while? Try restarting or opening in a new tab.",
+      error: "Could not open. Try restarting or opening in a new tab."
+    },
+    projects: {
+      shaderslab: {
+        subtitle: "Camera, shaders and image processing",
+        description: "Explore image effects in real time. To use the camera, start the experiment and allow access in your browser."
+      },
+      vegas: {
+        subtitle: "Shaders · geometry · interaction",
+        description: "A visual laboratory for exploring shaders and controlling imagery in real time."
+      }
+    }
+  },
+  profile: {
+    github: "My work on GitHub",
+    contactLabel: "Talk to Dodô",
+    about: {
+      label: "About Dodô",
+      path: "ABOUT / DODÔ CARREIRA",
+      titleStart: "Hi there,",
+      titleAccent: "I’m Dodô.",
+      subtitle: "Multimedia artist, VJ and computer scientist.",
+      heading: "Mathematics, imagery and digital poetics.",
+      "paragraph1": "I work with projection, interaction and performance. My research brings sound, numbers and colors together in installations and visual experiences.",
+      "paragraph2": "I like experimenting with code and making things people can interact and play with. Here I collect these works, tools and ideas in progress."
+    },
+    contact: {
+      label: "Contact",
+      path: "CONTACT / OPEN CHANNEL",
+      titleStart: "Let’s create",
+      titleAccent: "something together?",
+      subtitle: "Get in touch to talk about a project, a performance or an idea that’s still taking shape.",
+      heading: "I’m Dodô Carreira.",
+      "paragraph1": "I’m a multimedia artist, VJ and computer scientist. I explore the interactions between mathematics, imagery and digital poetics.",
+      "paragraph2": "I work with projection, interaction and performance, mixing sound, numbers and colors. I’m interested in creating experiences that invite people to explore and play."
+    }
+  },
   installation: {
     kind: "Installation",
     records: "Records",
@@ -234,6 +352,65 @@ const es: typeof pt = {
   screen: {
     fullscreen: "Pantalla completa",
     exitFullscreen: "Salir de pantalla completa",
+  },
+  digital: {
+    github: "Código y documentación en GitHub"
+  },
+  software: {
+    subtitle: "Controladora de brisas · software audiovisual",
+    description: "Una controladora para mezclar imágenes de webcams, Kinect, vídeos y fotos. Cada brisa es una capa visual: las capas se pueden combinar, reordenar y transformar con transparencia, shaders y animaciones.",
+    emptyDescription: "Este espacio reúne imágenes de la interfaz y de las visuales creadas con la controladora."
+  },
+  web: {
+    experiment: "Experimento web",
+    restart: "Reiniciar",
+    stop: "Detener",
+    openTab: "Abrir en otra pestaña",
+    start: "Iniciar",
+    cameraTitle: "Imagen en transformación",
+    cameraHint: "Este experimento usa la cámara. Al iniciar, tu navegador puede pedir permiso.",
+    startHint: "Abre el experimento para explorar y jugar con la imagen.",
+    status: {
+      waiting: "Esperando el inicio del experimento",
+      loading: "Abriendo experimento…",
+      open: "Experimento abierto · usa pantalla completa para explorar",
+      slow: "¿Tarda en abrir? Prueba a reiniciar o abrir en otra pestaña.",
+      error: "No se pudo abrir. Prueba a reiniciar o abrir en otra pestaña."
+    },
+    projects: {
+      shaderslab: {
+        subtitle: "Cámara, shaders y procesamiento visual",
+        description: "Explora efectos de imagen en tiempo real. Para usar la cámara, inicia el experimento y permite el acceso en el navegador."
+      },
+      vegas: {
+        subtitle: "Shaders · geometría · interacción",
+        description: "Un laboratorio visual para explorar shaders y controlar la imagen en tiempo real."
+      }
+    }
+  },
+  profile: {
+    github: "Mi trabajo en GitHub",
+    contactLabel: "Habla con Dodô",
+    about: {
+      label: "Sobre Dodô",
+      path: "SOBRE / DODÔ CARREIRA",
+      titleStart: "¡Holi!,",
+      titleAccent: "aquí Dodô.",
+      subtitle: "Artista multimedia, VJ y especialista en ciencias de la computación.",
+      heading: "Matemáticas, imagen y poéticas digitales.",
+      "paragraph1": "Trabajo con proyección, interacción y performance. En mi investigación, sonidos, números y colores se mezclan en instalaciones y experiencias visuales.",
+      "paragraph2": "Me gusta experimentar con la programación y crear cosas con las que las personas puedan interactuar y jugar. Aquí reúno esos trabajos, herramientas e ideas en proceso."
+    },
+    contact: {
+      label: "Contacto",
+      path: "CONTACTO / CANAL ABIERTO",
+      titleStart: "¿Creamos",
+      titleAccent: "algo juntes?",
+      subtitle: "Escríbeme para hablar de un proyecto, una presentación o una idea que todavía está tomando forma.",
+      heading: "Me llamo Dodô Carreira.",
+      "paragraph1": "Soy artista multimedia, VJ y especialista en ciencias de la computación. Exploro las interacciones entre las matemáticas, la imagen y las poéticas digitales.",
+      "paragraph2": "Trabajo con proyección, interacción y performance, mezclando sonidos, números y colores. Me interesa crear experiencias que inviten a las personas a explorar y jugar."
+    }
   },
   installation: {
     kind: "Instalación",

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { textoInstalacao, type MidiaInstalacao } from "../../data/instalacoes";
+import { textoProjeto, type MidiaProjeto } from "../../data/midias";
 import { useLocale } from "../../i18n/useLocale";
 
-type RegistroInstalacaoProps = { midia: MidiaInstalacao };
+type RegistroProjetoProps = { midia: MidiaProjeto };
 
-export default function RegistroInstalacao({ midia }: RegistroInstalacaoProps) {
+export default function RegistroProjeto({ midia }: RegistroProjetoProps) {
   const { locale, messages } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -12,10 +12,10 @@ export default function RegistroInstalacao({ midia }: RegistroInstalacaoProps) {
     return () => { video?.pause(); };
   }, []);
   const [erro, setErro] = useState(false);
-  const descricao = textoInstalacao(midia.textoAlternativo, locale);
+  const descricao = textoProjeto(midia.textoAlternativo, locale);
   return (
-    <figure className="installation-gallery__record">
-      {erro ? <div className="installation-gallery__error" role="alert">{messages.installation.mediaError}</div>
+    <figure className="project-gallery__record">
+      {erro ? <div className="project-gallery__error" role="alert">{messages.installation.mediaError}</div>
         : midia.tipo === "foto"
           ? <img src={midia.src} alt={descricao} decoding="async" onError={() => setErro(true)} />
           : <video ref={videoRef} src={midia.src} poster={midia.poster} controls playsInline preload="metadata" tabIndex={0}
@@ -27,8 +27,8 @@ export default function RegistroInstalacao({ midia }: RegistroInstalacaoProps) {
             </video>}
       {(midia.legenda || midia.creditos) && (
         <figcaption>
-          {midia.legenda && <span>{textoInstalacao(midia.legenda, locale)}</span>}
-          {midia.creditos && <small>{messages.installation.credits}: {textoInstalacao(midia.creditos, locale)}</small>}
+          {midia.legenda && <span>{textoProjeto(midia.legenda, locale)}</span>}
+          {midia.creditos && <small>{messages.installation.credits}: {textoProjeto(midia.creditos, locale)}</small>}
         </figcaption>
       )}
     </figure>

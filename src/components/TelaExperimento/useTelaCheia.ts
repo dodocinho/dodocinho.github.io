@@ -46,7 +46,7 @@ export function useTelaCheia(
         setExpanded(false);
       }
       if (event.key !== "Tab" || !screen) return;
-      const focusable = [...screen.querySelectorAll<HTMLElement>("button, a[href], input, select, video[controls], [tabindex='0']")]
+      const focusable = [...screen.querySelectorAll<HTMLElement>("button, a[href], input, select, iframe, video[controls], [tabindex='0']")]
         .filter((element) => !element.matches(":disabled") && element.getClientRects().length);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -59,7 +59,39 @@ export function useTelaCheia(
       }
     }
     document.addEventListener("keydown", onKeyDown);
+    // Os experimentos locais têm seu próprio documento: Escape também deve
+    // fechar o painel expandido quando o foco estiver dentro do iframe.
+    const frames = new Map<HTMLIFrameElement, Document | null>();
+    function conectarFrames() {
+      if (!screen) return;
+      const atuais = new Set(screen.querySelectorAll("iframe"));
+      frames.forEach((doc, frame) => {
+        if (!atuais.has(frame)) {
+          doc?.removeEventListener("keydown", onKeyDown);
+          frame.removeEventListener("load", conectarFrames);
+          frames.delete(frame);
+        }
+      });
+      atuais.forEach(frame => {
+        if (!frames.has(frame)) frame.addEventListener("load", conectarFrames);
+        const anterior = frames.get(frame);
+        const doc = frame.contentDocument;
+        if (doc !== anterior) {
+          anterior?.removeEventListener("keydown", onKeyDown);
+          doc?.addEventListener("keydown", onKeyDown);
+        }
+        frames.set(frame, doc);
+      });
+    }
+    conectarFrames();
+    const observer = new MutationObserver(conectarFrames);
+    observer.observe(screen, { childList: true, subtree: true });
     return () => {
+      observer.disconnect();
+      frames.forEach((doc, frame) => {
+        frame.removeEventListener("load", conectarFrames);
+        doc?.removeEventListener("keydown", onKeyDown);
+      });
       siblings.forEach((inert, element) => { element.inert = inert; });
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);

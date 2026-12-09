@@ -4,6 +4,10 @@ import RodapeSite from "./components/RodapeSite/RodapeSite";
 import ArvoreProjetos from "./components/ArvoreProjetos/ArvoreProjetos";
 import VisaoGeral from "./components/VisaoGeral/VisaoGeral";
 import TelaInstalacao from "./components/TelaInstalacao/TelaInstalacao";
+import TelaSoftware from "./components/TelaSoftware/TelaSoftware";
+import TelaProjetoWeb from "./components/TelaProjetoWeb/TelaProjetoWeb";
+import TelaPerfil from "./components/TelaPerfil/TelaPerfil";
+import { projetosWeb } from "./data/projetosDigitais";
 import { instalacoes } from "./data/instalacoes";
 import type { PortfolioEntryId } from "./data/portfolio";
 import { useLocale } from "./i18n/useLocale";
@@ -19,6 +23,7 @@ function App() {
 
   const [selectedEntry, setSelectedEntry] = useState<PortfolioEntryId>("home");
 
+  const projetoWeb = projetosWeb.find(projeto => projeto.slug === selectedEntry);
   const instalacao = instalacoes.find(projeto => projeto.slug === selectedEntry);
 
   return (
@@ -29,6 +34,9 @@ function App() {
         <ArvoreProjetos selectedEntry={selectedEntry} onSelect={setSelectedEntry} />
         <main className="portfolio-content" aria-label={messages.contentLabel}>
           {selectedEntry === "home" && <VisaoGeral />}
+          {selectedEntry === "brisas" && <TelaSoftware />}
+          {projetoWeb && <TelaProjetoWeb key={projetoWeb.slug} projeto={projetoWeb} />}
+          {(selectedEntry === "about" || selectedEntry === "contact") && <TelaPerfil key={selectedEntry} pagina={selectedEntry} />}
           {instalacao && <TelaInstalacao key={instalacao.slug} projeto={instalacao} onSelect={setSelectedEntry} />}
         </main>
       </div>
