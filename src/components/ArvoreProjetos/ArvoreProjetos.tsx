@@ -54,7 +54,7 @@ export default function ArvoreProjetos({ selectedEntry, onSelect }: ArvoreProjet
           aria-current={selectedEntry === entry ? true : undefined}
           aria-label={id ? `${id} ${label} — ${title}` : undefined}
           title={title}
-          onClick={() => onSelect(entry)}
+          onClick={() => { onSelect(entry); setMobileExpanded(false); }}
         >
           {id && <span className="project-tree__id">{id}</span>}
           <span className="project-tree__filename">{label}</span>

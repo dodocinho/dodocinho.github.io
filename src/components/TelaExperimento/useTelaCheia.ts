@@ -46,7 +46,7 @@ export function useTelaCheia(
         setExpanded(false);
       }
       if (event.key !== "Tab" || !screen) return;
-      const focusable = [...screen.querySelectorAll<HTMLElement>("button, a[href], input, select, [tabindex='0']")]
+      const focusable = [...screen.querySelectorAll<HTMLElement>("button, a[href], input, select, video[controls], [tabindex='0']")]
         .filter((element) => !element.matches(":disabled") && element.getClientRects().length);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];

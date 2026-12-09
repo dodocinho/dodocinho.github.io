@@ -3,6 +3,8 @@ import CabecalhoSite from "./components/CabecalhoSite/CabecalhoSite";
 import RodapeSite from "./components/RodapeSite/RodapeSite";
 import ArvoreProjetos from "./components/ArvoreProjetos/ArvoreProjetos";
 import VisaoGeral from "./components/VisaoGeral/VisaoGeral";
+import TelaInstalacao from "./components/TelaInstalacao/TelaInstalacao";
+import { instalacoes } from "./data/instalacoes";
 import type { PortfolioEntryId } from "./data/portfolio";
 import { useLocale } from "./i18n/useLocale";
 import Routes from "./routes";
@@ -17,6 +19,8 @@ function App() {
 
   const [selectedEntry, setSelectedEntry] = useState<PortfolioEntryId>("home");
 
+  const instalacao = instalacoes.find(projeto => projeto.slug === selectedEntry);
+
   return (
     <div className="portfolio-shell">
       <Routes />
@@ -25,6 +29,7 @@ function App() {
         <ArvoreProjetos selectedEntry={selectedEntry} onSelect={setSelectedEntry} />
         <main className="portfolio-content" aria-label={messages.contentLabel}>
           {selectedEntry === "home" && <VisaoGeral />}
+          {instalacao && <TelaInstalacao key={instalacao.slug} projeto={instalacao} onSelect={setSelectedEntry} />}
         </main>
       </div>
       <RodapeSite />
