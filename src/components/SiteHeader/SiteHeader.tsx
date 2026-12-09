@@ -1,4 +1,5 @@
 import { useLocale } from "../../i18n/useLocale";
+import LocaleSwitcher from "../LocaleSwitcher/LocaleSwitcher";
 import GlitchLogo from "../GlitchLogo/GlitchLogo";
 import "./SiteHeader.css";
 
@@ -19,6 +20,7 @@ export default function SiteHeader() {
         <span>D/OS</span>
         <span className="site-header__volume">Vol. 002</span>
       </div>
+      <LocaleSwitcher />
     </header>
   );
 }

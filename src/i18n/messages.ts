@@ -1,6 +1,7 @@
 const pt = {
   pageTitle: "Dodô Carreira — código, visuais e brisas",
   contentLabel: "Conteúdo do portfólio",
+  languageLabel: "Idioma do site",
   header: {
     tagline: "Código - visuais - brisas",
     system: "Sistema operacional",
@@ -33,6 +34,7 @@ const pt = {
 const en: typeof pt = {
   pageTitle: "Dodô Carreira — code, visuals and vibes",
   contentLabel: "Portfolio content",
+  languageLabel: "Site language",
   header: {
     tagline: "Code - visuals - vibes",
     system: "Operating system",
