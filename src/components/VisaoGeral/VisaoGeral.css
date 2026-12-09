@@ -1,0 +1,41 @@
+.overview__intro { padding: 5px 3px 22px; }
+
+.overview__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--color-cyan);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.overview__eyebrow::before {
+  content: "";
+  flex: 0 0 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
+}
+
+.overview__title {
+  margin: 0;
+  color: #e2eceb;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.25rem, 4.4vw, 3.0625rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.overview__title em { color: var(--color-pink); font-style: normal; }
+
+.overview__description {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}

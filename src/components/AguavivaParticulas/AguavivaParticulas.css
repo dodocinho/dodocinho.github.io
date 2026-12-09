@@ -1,0 +1,94 @@
+.particle-jellyfish {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 52% 48%, #11233288, transparent 68%),
+    linear-gradient(#7bafb50b 1px, transparent 1px),
+    linear-gradient(90deg, #7bafb50b 1px, transparent 1px);
+  background-size: auto, 26px 26px, 26px 26px;
+  background-position: center, 18px 12px, 18px 12px;
+}
+
+.particle-jellyfish__canvas { display: block; width: 100%; height: 100%; }
+
+.particle-jellyfish__fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 48px 24px;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.particle-jellyfish__interaction {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.particle-jellyfish__interaction:active { cursor: grabbing; }
+.particle-jellyfish__interaction:focus-visible { outline-offset: -4px; }
+
+.particle-jellyfish__top,
+.particle-jellyfish__bottom {
+  position: absolute;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.particle-jellyfish__top { top: 11px; }
+.particle-jellyfish__bottom { bottom: 10px; }
+.particle-jellyfish__rotation { color: var(--color-pink); font-variant-numeric: tabular-nums; }
+.particle-jellyfish__gesture { text-align: right; }
+.particle-jellyfish__touch { display: none; }
+
+.particle-jellyfish__axis {
+  position: absolute;
+  top: 70px;
+  left: 12px;
+  color: #3c5a65;
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  pointer-events: none;
+}
+
+.particle-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.particle-controls__quantidades { display: flex; flex-wrap: wrap; gap: 4px; }
+.particle-controls button { white-space: nowrap; padding: 4px 8px; border: 0; background: transparent; color: var(--color-muted); text-transform: uppercase; }
+.particle-controls__quantidades button[aria-pressed="true"] { background: #7cfef015; color: var(--color-cyan); }
+.particle-controls button:hover { color: var(--color-pink); }
+.particle-controls button:focus-visible { outline-offset: 2px; }
+
+@media (pointer: coarse) {
+  .particle-controls button { white-space: nowrap; min-height: 44px; }
+  .particle-jellyfish__desktop { display: none; }
+  .particle-jellyfish__touch { display: inline; }
+}

@@ -1,13 +1,13 @@
 import { useLocale } from "../../i18n/useLocale";
-import LocaleSwitcher from "../LocaleSwitcher/LocaleSwitcher";
-import GlitchLogo from "../GlitchLogo/GlitchLogo";
-import "./SiteHeader.css";
+import SeletorIdioma from "../SeletorIdioma/SeletorIdioma";
+import LogoGlitch from "../LogoGlitch/LogoGlitch";
+import "./CabecalhoSite.css";
 
-export default function SiteHeader() {
+export default function CabecalhoSite() {
   const { messages } = useLocale();
   return (
     <header className="site-header">
-      <GlitchLogo />
+      <LogoGlitch />
       <div className="site-header__identity">
         <p className="site-header__name">Dodô Carreira</p>
         <h1 className="site-header__title">{messages.header.tagline}</h1>
@@ -20,7 +20,7 @@ export default function SiteHeader() {
         <span>D/OS</span>
         <span className="site-header__volume">Vol. 002</span>
       </div>
-      <LocaleSwitcher />
+      <SeletorIdioma />
     </header>
   );
 }

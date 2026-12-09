@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { proverbs } from "../../data/proverbs";
 import { useLocale } from "../../i18n/useLocale";
-import "./Proverb.css";
+import "./Proverbio.css";
 
-export default function Proverb() {
+export default function Proverbio() {
   const [index, setIndex] = useState(0);
   const { messages } = useLocale();
 
@@ -11,7 +11,7 @@ export default function Proverb() {
     <button
       className="proverb"
       type="button"
-      title={messages.nextProverb}
+      title={messages.nextProverbio}
       onClick={() => setIndex((current) => (current + 1) % proverbs.length)}
     >
       <span className="proverb__text" lang="zh-Hans" translate="no" aria-live="polite">

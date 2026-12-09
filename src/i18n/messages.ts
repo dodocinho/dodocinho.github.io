@@ -27,10 +27,44 @@ const pt = {
       web: { title: "Experimentos web", directory: "web/" },
     },
   },
-  nextProverb: "Mostrar próxima frase",
+  overview: {
+    eyebrow: "Laboratório de experimentos visuais",
+    titleStart: "Código em",
+    titleMiddle: "estado",
+    titleAccent: "criativo.",
+    description: "Oiê! Me chamo Dodô. Gosto de explorar as interações entre matemática, imagem e poéticas digitais. Nesse site você encontra um compilado de algumas brisas. :)",
+  },
+  screen: {
+    fullscreen: "Tela cheia",
+    exitFullscreen: "Sair da tela cheia",
+  },
+  jellyfish: {
+    title: "Água-viva / partículas",
+    loading: "Preparando as partículas…",
+    unavailable: "Não foi possível iniciar a cena 3D neste navegador.",
+    interactionLabel: "Água-viva de partículas rosa e ciano. Arraste ou use as setas para girar a cena. Clique, toque, pressione Enter ou espaço para alimentar.",
+    foodQuantityLabel: "Comidas por clique",
+    foodPaused: "Comida na água. Aperte Animar para ela ir buscar.",
+    pause: "Pausar",
+    play: "Animar",
+    active: "Canvas / ativo",
+    paused: "Canvas / pausado",
+    particles: "partículas",
+    drag: "Arraste a cena",
+    click: "Clique para alimentar",
+    touchDrag: "Arraste a cena",
+    touchTap: "Toque para alimentar",
+    explore: "Solte uma brisa na água. Clique para alimentar.",
+    pausedHint: "Animação pausada. Você ainda pode soltar comida na água.",
+    feedback: {
+      food: "Comida na água → a água-viva está a caminho",
+      eaten: "Nhac! Tem espaço para mais uma brisa.",
+    },
+  },
+  nextProverbio: "Mostrar próxima frase",
 };
 
-// A mesma estrutura mantém os textos dos dois idiomas completos.
+// A mesma estrutura mantém os textos de todos os idiomas completos.
 const en: typeof pt = {
   pageTitle: "Dodô Carreira — code, visuals and vibes",
   contentLabel: "Portfolio content",
@@ -60,8 +94,108 @@ const en: typeof pt = {
       web: { title: "Web experiments", directory: "web/" },
     },
   },
-  nextProverb: "Show next phrase",
+  overview: {
+    eyebrow: "Visual experiments laboratory",
+    titleStart: "Code in a",
+    titleMiddle: "state of",
+    titleAccent: "play.",
+    description: "Hi there! I’m Dodô. I like exploring the interactions between mathematics, imagery and digital poetics. On this site, you’ll find a collection of my creative wanderings. :)",
+  },
+  screen: {
+    fullscreen: "Fullscreen",
+    exitFullscreen: "Exit fullscreen",
+  },
+  jellyfish: {
+    title: "Aguaviva / particles",
+    loading: "Preparing the particles…",
+    unavailable: "The 3D scene could not start in this browser.",
+    interactionLabel: "Pink and cyan particle jellyfish. Drag or use the arrow keys to rotate the scene. Click, tap, press Enter or space to feed.",
+    foodQuantityLabel: "Food particles per click",
+    foodPaused: "Food in the water. Press Animate so she can go get it.",
+    pause: "Pause",
+    play: "Animate",
+    active: "Canvas / active",
+    paused: "Canvas / paused",
+    particles: "particles",
+    drag: "Drag the scene",
+    click: "Click to feed",
+    touchDrag: "Drag the scene",
+    touchTap: "Tap to feed",
+    explore: "Drop a little particle into the water. Click to feed.",
+    pausedHint: "Animation paused. You can still drop food into the water.",
+    feedback: {
+      food: "Food in the water → the jellyfish is on its way",
+      eaten: "Nom! There’s room for another little particle.",
+    },
+  },
+  nextProverbio: "Show next phrase",
 };
 
-export const messages = { pt, en };
+const es: typeof pt = {
+  pageTitle: "Dodô Carreira — código, visuales e ideas",
+  contentLabel: "Contenido del portafolio",
+  languageLabel: "Idioma del sitio",
+  header: {
+    tagline: "Código - visuales - ideas",
+    system: "Sistema operativo",
+    location: "Brasil · UTC−03",
+    edition: "D/OS, volumen 002",
+  },
+  footer: "Hecho con cariño y robots [debidamente] supervisados",
+  logo: {
+    label: "Logo de Dodô: alternar entre rosa y azul",
+    hint: "Haz clic para cambiar el color",
+  },
+  tree: {
+    label: "Archivos del portafolio",
+    open: "Abrir",
+    close: "Cerrar",
+    overview: "vista-general",
+    projects: "proyectos/",
+    about: "sobre-mí.txt",
+    contact: "contacto.link",
+    categories: {
+      instalacoes: { title: "Instalaciones", directory: "instalaciones/" },
+      software: { title: "Software audiovisual", directory: "software/" },
+      web: { title: "Experimentos web", directory: "web/" },
+    },
+  },
+  overview: {
+    eyebrow: "Laboratorio de experimentos visuales",
+    titleStart: "Código en",
+    titleMiddle: "estado",
+    titleAccent: "creativo.",
+    description: "¡Holi! Me llamo Dodô. Me gusta explorar las interacciones entre las matemáticas, la imagen y las poéticas digitales. En este sitio encontrarás una recopilación de algunas de mis ideas sueltas. :)",
+  },
+  screen: {
+    fullscreen: "Pantalla completa",
+    exitFullscreen: "Salir de pantalla completa",
+  },
+  jellyfish: {
+    title: "Medusa / partículas",
+    loading: "Preparando las partículas…",
+    unavailable: "No se pudo iniciar la escena 3D en este navegador.",
+    interactionLabel: "Medusa de partículas rosas y cian. Arrastra o usa las flechas para girar la escena. Haz clic, toca, pulsa Enter o la barra espaciadora para alimentar.",
+    foodQuantityLabel: "Comidas por clic",
+    foodPaused: "Comida en el agua. Pulsa Animar para que vaya a buscarla.",
+    pause: "Pausar",
+    play: "Animar",
+    active: "Canvas / activo",
+    paused: "Canvas / pausado",
+    particles: "partículas",
+    drag: "Arrastra la escena",
+    click: "Haz clic para alimentar",
+    touchDrag: "Arrastra la escena",
+    touchTap: "Toca para alimentar",
+    explore: "Suelta una partícula en el agua. Haz clic para alimentar.",
+    pausedHint: "Animación pausada. Aún puedes soltar comida en el agua.",
+    feedback: {
+      food: "Comida en el agua → la medusa está en camino",
+      eaten: "¡Ñam! Hay espacio para otra partícula.",
+    },
+  },
+  nextProverbio: "Mostrar la siguiente frase",
+};
+
+export const messages = { pt, en, es };
 export type Locale = keyof typeof messages;

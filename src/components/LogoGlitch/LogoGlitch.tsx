@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "../../i18n/useLocale";
-import "./GlitchLogo.css";
+import "./LogoGlitch.css";
 
 type Tone = "pink" | "blue";
 type Glitch = { id: number; nextTone: Tone; strength: "subtle" | "strong" };
@@ -8,7 +8,7 @@ type Glitch = { id: number; nextTone: Tone; strength: "subtle" | "strong" };
 const opposite = (tone: Tone): Tone => tone === "pink" ? "blue" : "pink";
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
-export default function GlitchLogo() {
+export default function LogoGlitch() {
   const { messages } = useLocale();
   const [tone, setTone] = useState<Tone>("pink");
   const [glitch, setGlitch] = useState<Glitch | null>(null);

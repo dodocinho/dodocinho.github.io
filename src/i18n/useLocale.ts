@@ -8,7 +8,7 @@ const localeChangeEvent = "portfolio:localechange";
 function readPreference(): Locale | null {
   try {
     const stored = window.localStorage.getItem(preferenceKey);
-    return stored === "pt" || stored === "en" ? stored : null;
+    return stored === "pt" || stored === "en" || stored === "es" ? stored : null;
   } catch {
     return null;
   }

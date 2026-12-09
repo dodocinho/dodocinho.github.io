@@ -1,7 +1,7 @@
 import { useLocale } from "../../i18n/useLocale";
-import "./LocaleSwitcher.css";
+import "./SeletorIdioma.css";
 
-export default function LocaleSwitcher() {
+export default function SeletorIdioma() {
   const { locale, setLocale, messages } = useLocale();
 
   return (
@@ -33,11 +33,12 @@ export default function LocaleSwitcher() {
         value={locale}
         onChange={(event) => {
           const value = event.currentTarget.value;
-          if (value === "pt" || value === "en") setLocale(value);
+          if (value === "pt" || value === "en" || value === "es") setLocale(value);
         }}
       >
         <option value="pt" lang="pt-BR">Português (Brasil)</option>
         <option value="en" lang="en">English</option>
+        <option value="es" lang="es">Español</option>
       </select>
     </label>
   );

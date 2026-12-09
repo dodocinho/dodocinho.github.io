@@ -1,21 +1,21 @@
 import { useId, useState, type ReactNode } from "react";
 import { projectCategories, projects, type PortfolioEntryId } from "../../data/portfolio";
 import { useLocale } from "../../i18n/useLocale";
-import Proverb from "../Proverb/Proverb";
-import "./ProjectTree.css";
+import Proverbio from "../Proverbio/Proverbio";
+import "./ArvoreProjetos.css";
 
-type ProjectTreeProps = {
+type ArvoreProjetosProps = {
   selectedEntry: PortfolioEntryId;
   onSelect: (entry: PortfolioEntryId) => void;
 };
 
-type TreeBranchProps = {
+type RamoArvoreProps = {
   label: string;
   title?: string;
   children: ReactNode;
 };
 
-function TreeBranch({ label, title, children }: TreeBranchProps) {
+function RamoArvore({ label, title, children }: RamoArvoreProps) {
   const [expanded, setExpanded] = useState(true);
   const childrenId = useId();
 
@@ -39,7 +39,7 @@ function TreeBranch({ label, title, children }: TreeBranchProps) {
   );
 }
 
-export default function ProjectTree({ selectedEntry, onSelect }: ProjectTreeProps) {
+export default function ArvoreProjetos({ selectedEntry, onSelect }: ArvoreProjetosProps) {
   const { messages } = useLocale();
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const directoryId = useId();
@@ -87,9 +87,9 @@ export default function ProjectTree({ selectedEntry, onSelect }: ProjectTreeProp
         <nav aria-label={messages.tree.label}>
           <ul className="project-tree">
             {renderEntry("home", messages.tree.overview)}
-            <TreeBranch label={messages.tree.projects}>
+            <RamoArvore label={messages.tree.projects}>
               {projectCategories.map((category) => (
-                <TreeBranch
+                <RamoArvore
                   key={category}
                   label={messages.tree.categories[category].directory}
                   title={messages.tree.categories[category].title}
@@ -97,15 +97,15 @@ export default function ProjectTree({ selectedEntry, onSelect }: ProjectTreeProp
                   {projects
                     .filter((project) => project.category === category)
                     .map((project) => renderEntry(project.slug, project.filename, project.id, project.title))}
-                </TreeBranch>
+                </RamoArvore>
               ))}
-            </TreeBranch>
+            </RamoArvore>
             {renderEntry("about", messages.tree.about)}
             {renderEntry("contact", messages.tree.contact)}
           </ul>
         </nav>
         <div className="project-directory__footer">
-          <Proverb />
+          <Proverbio />
         </div>
       </div>
     </aside>

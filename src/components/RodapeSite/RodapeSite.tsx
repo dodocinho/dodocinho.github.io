@@ -1,7 +1,7 @@
 import { useLocale } from "../../i18n/useLocale";
-import "./SiteFooter.css";
+import "./RodapeSite.css";
 
-export default function SiteFooter() {
+export default function RodapeSite() {
   const { messages } = useLocale();
   return (
     <footer className="site-footer">
