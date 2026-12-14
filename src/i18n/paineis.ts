@@ -17,7 +17,7 @@ const pt = {
     desconhecido: "Não identificado", rodape: "Seu IP aparece só para você",
   },
   github: {
-    titulo: "Últimos commits", escopo: "Nos repositórios deste portfólio", carregando: "Buscando no GitHub…",
+    titulo: "Últimos commits", escopo: "Nos projetos públicos de @dodocinho", carregando: "Buscando no GitHub…",
     vazio: "Nenhum commit disponível.", indisponivel: "O GitHub não respondeu. Você pode abrir os repositórios pelo perfil.",
     parcial: "Alguns repositórios não responderam.", desatualizado: "Sem conexão com o GitHub. Exibindo a última consulta salva.",
     atualizado: "Consulta", cache: "Cache local · 15 min", perfil: "Abrir perfil no GitHub",
@@ -44,7 +44,7 @@ const en: typeof pt = {
     desconhecido: "Unknown", rodape: "Your IP is only shown to you",
   },
   github: {
-    titulo: "Latest commits", escopo: "In this portfolio's repositories", carregando: "Fetching from GitHub…",
+    titulo: "Latest commits", escopo: "Across @dodocinho's public projects", carregando: "Fetching from GitHub…",
     vazio: "No commits available.", indisponivel: "GitHub did not respond. You can open the repositories through the profile.",
     parcial: "Some repositories did not respond.", desatualizado: "Cannot reach GitHub. Showing the last saved response.",
     atualizado: "Fetched", cache: "Local cache · 15 min", perfil: "Open GitHub profile",
@@ -71,7 +71,7 @@ const es: typeof pt = {
     desconhecido: "No identificado", rodape: "Tu IP solo se muestra para ti",
   },
   github: {
-    titulo: "Últimos commits", escopo: "En los repositorios de este portafolio", carregando: "Consultando GitHub…",
+    titulo: "Últimos commits", escopo: "En los proyectos públicos de @dodocinho", carregando: "Consultando GitHub…",
     vazio: "No hay commits disponibles.", indisponivel: "GitHub no respondió. Puedes abrir los repositorios desde el perfil.",
     parcial: "Algunos repositorios no respondieron.", desatualizado: "Sin conexión con GitHub. Mostrando la última consulta guardada.",
     atualizado: "Consulta", cache: "Caché local · 15 min", perfil: "Abrir perfil en GitHub",

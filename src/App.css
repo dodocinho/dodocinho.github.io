@@ -16,7 +16,7 @@
 
 .portfolio-workspace {
   display: grid;
-  grid-template-columns: 254px minmax(0, 1fr);
+  grid-template-columns: 254px minmax(0, 1fr) 214px;
   align-content: start;
   align-items: start;
   gap: 16px;
@@ -26,6 +26,10 @@
 
 .portfolio-content {
   min-width: 0;
+}
+
+@media (max-width: 1120px) {
+  .portfolio-workspace { grid-template-columns: 254px minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {

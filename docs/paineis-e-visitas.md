@@ -6,9 +6,11 @@ Os componentes estão em `src/components/PaineisLaterais/`, separados da navega�
 
 A sessão lê navegador/sistema, tamanho da janela, idioma do navegador e estado de rede localmente. O IP é consultado em `GET /sessao`, no mesmo Worker das visitas, e mostrado apenas no painel da própria pessoa. A resposta usa `Cache-Control: private, no-store`; o IP permanece só em memória no React, sem localStorage/sessionStorage ou gravação no D1. Esse endpoint funciona independentemente do banco e não incrementa a contagem. Usa `CF-Connecting-IP` (ou `CF-Connecting-IPv6` quando houver Pseudo IPv4), sem confiar em `X-Forwarded-For`. A configuração `VITE_VISITAS_URL` também define a origem de `/sessao`; sem ela, aparece “Não conectado”. A identificação pelo user agent é aproximada; navegadores podem se apresentar como Chrome/Safari.
 
-`src/servicos/github.ts` consulta os quatro repositórios públicos listados em `repositoriosGithub`. Busca quatro commits por repositório, ordena pelas datas dos commits e mostra os quatro mais recentes. São commits dos repositórios, não um calendário completo de contribuições pessoais. Não usa token, não coleta e-mails de autores e não consulta os detalhes de cada commit. Mensagens dos commits permanecem no idioma original.
+`src/servicos/github.ts` descobre automaticamente os oito repositórios públicos de `@dodocinho` com push mais recente, usando a [listagem de repositórios do GitHub](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user). Todos os projetos públicos são elegíveis, incluindo forks; não há uma lista fixa ligada ao portfólio. O limite de oito mantém a consulta em até nove requisições. Busca quatro commits da branch padrão de cada repositório, ordena pelas datas dos commits e mostra os quatro mais recentes desse conjunto. Não é um histórico completo de todas as branches ou contribuições pessoais. Não usa token, não armazena e-mails de autores e não consulta os detalhes de cada commit. Mensagens dos commits permanecem no idioma original.
 
 Cache por 15 minutos no navegador, compartilhado entre montagens do React. Falhas usam uma espera de cinco minutos; dados antigos ou parciais recebem indicação na interface. Não há polling. A API pública pode limitar requisições; a falha não bloqueia o site. O IP da conexão é visível ao GitHub, como em qualquer acesso direto ao serviço.
+
+O “Sinal visual” é decorativo: 33 barras têm alturas calculadas com seno e cosseno e oscilam por CSS, em ciclos alternados de 3,2 segundos. Não lê microfone, áudio, visitas ou atividade do computador. A animação respeita a preferência de movimento reduzido e o painel fica oculto em telas de até 760 px.
 
 ## Integração de visitas
 
@@ -98,6 +100,6 @@ O deploy do Worker é separado do deploy do site. Depois de cada publicação, v
 - Confirmado o redirecionamento de `https://dodocinho.github.io/` para `https://dodocinho.art/`; ambas as origens estão na configuração do Worker.
 - Adicionado e validado o binding de limitação de requisições. Os 11 testes do serviço passaram, e `wrangler deploy --dry-run --env=""` reconhece D1, limitador e origens.
 - O acesso `d1:write` foi autorizado pelo titular. O Worker foi publicado na versão `e065c3b3-2ed1-4e1d-b06d-aeb46850431b`.
-- A publicação do site nesta etapa inclui o painel de visitas. O arquivo de projetos, a nova navegação e os demais painéis continuam como alterações locais separadas.
+- A publicação inicial incluiu o painel de visitas. A atualização seguinte acrescenta o histórico acumulado e os painéis de sessão, commits e sinal visual. O arquivo de projetos e a nova navegação continuam como alterações locais separadas.
 
 Referências: [GitHub — commits](https://docs.github.com/en/rest/commits/commits), [limites da API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), [Cloudflare D1](https://developers.cloudflare.com/d1/get-started/), [metadados de Request](https://developers.cloudflare.com/workers/runtime-apis/request/), [cabeçalhos de IP](https://developers.cloudflare.com/fundamentals/reference/http-headers/).

@@ -13,6 +13,7 @@ import type { PortfolioEntryId } from "./data/portfolio";
 import { useLocale } from "./i18n/useLocale";
 import Routes from "./routes";
 import PainelVisitas from "./components/PaineisLaterais/PainelVisitas";
+import PaineisLaterais from "./components/PaineisLaterais/PaineisLaterais";
 import "./App.css";
 
 function App() {
@@ -43,6 +44,7 @@ function App() {
           {(selectedEntry === "about" || selectedEntry === "contact") && <TelaPerfil key={selectedEntry} pagina={selectedEntry} />}
           {instalacao && <TelaInstalacao key={instalacao.slug} projeto={instalacao} onSelect={setSelectedEntry} />}
         </main>
+        <PaineisLaterais />
       </div>
       <RodapeSite />
     </div>
