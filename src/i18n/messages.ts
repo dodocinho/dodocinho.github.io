@@ -1,4 +1,7 @@
+import { textosPaineis } from "./paineis";
+
 const pt = {
+  panels: textosPaineis.pt,
   pageTitle: "Dodô Carreira — código, visuais e brisas",
   contentLabel: "Conteúdo do portfólio",
   languageLabel: "Idioma do site",
@@ -157,6 +160,7 @@ const pt = {
 
 // A mesma estrutura mantém os textos de todos os idiomas completos.
 const en: typeof pt = {
+  panels: textosPaineis.en,
   pageTitle: "Dodô Carreira — code, visuals and vibes",
   contentLabel: "Portfolio content",
   languageLabel: "Site language",
@@ -314,6 +318,7 @@ const en: typeof pt = {
 };
 
 const es: typeof pt = {
+  panels: textosPaineis.es,
   pageTitle: "Dodô Carreira — código, visuales e ideas",
   contentLabel: "Contenido del portafolio",
   languageLabel: "Idioma del sitio",

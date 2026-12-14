@@ -38,6 +38,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
+        env:
+          VITE_VISITAS_URL: ${{ vars.VITE_VISITAS_URL || 'https://dodo-portfolio-visitas.dodocinho-carreira.workers.dev/visitas' }}
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v4

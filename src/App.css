@@ -35,3 +35,10 @@
     padding: 12px;
   }
 }
+
+.portfolio-left { display: grid; gap: 16px; min-width: 0; }
+@media (max-width: 760px) {
+  .portfolio-left { display: contents; }
+  .project-directory { grid-row: 1; }
+  .portfolio-content { grid-row: 2; }
+}

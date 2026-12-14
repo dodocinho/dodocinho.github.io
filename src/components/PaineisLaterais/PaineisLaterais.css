@@ -1,0 +1,54 @@
+.paineis-laterais { display: grid; gap: 14px; min-width: 0; }
+.painel-lateral { min-width: 0; border: 1px solid var(--color-line); background: var(--color-surface); font-size: 0.6875rem; }
+.painel-lateral__cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-bottom: 1px solid var(--color-line); }
+.painel-lateral__cabecalho h2 { margin: 0; color: var(--color-text); font-size: inherit; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; }
+.painel-lateral__indicador { flex: none; color: var(--color-cyan); font-size: 0.625rem; }
+.painel-lateral__conteudo { padding: 12px; }
+.painel-lateral__rodape { display: grid; gap: 4px; padding: 8px 11px; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.painel-lateral__nota { margin: 8px 0 0; color: var(--color-muted); font-size: 0.625rem; line-height: 1.7; }
+.painel-lateral__aviso { color: var(--color-pink); }
+.painel-sessao__identidade { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 15px; text-transform: uppercase; }
+.painel-sessao__status { display: flex; align-items: center; gap: 5px; color: var(--color-pink); font-size: 0.5625rem; }
+.painel-sessao__status[data-online="true"] { color: var(--color-cyan); }
+.painel-sessao__status::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.painel-sessao__dados { display: grid; gap: 9px; margin: 0; font-size: 0.625rem; }
+.painel-sessao__dados > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.painel-sessao__dados dt { color: var(--color-muted); }
+.painel-sessao__dados dd { margin: 0; text-align: right; overflow-wrap: anywhere; color: var(--color-cyan); }
+.painel-github__perfil { display: flex; justify-content: space-between; color: var(--color-pink); text-decoration: none; }
+.painel-github__commits { margin: 16px 0 0; padding: 0; list-style: none; }
+.painel-github__commits li + li { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-line); }
+.painel-github__commits a { display: grid; gap: 5px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.painel-github__commits a:hover .painel-github__mensagem { color: var(--color-cyan); }
+.painel-github__repositorio { color: var(--color-cyan); font-size: 0.5625rem; }
+.painel-github__mensagem { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; line-height: 1.65; }
+.painel-github__detalhes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; color: var(--color-muted); font-size: 0.5625rem; }
+.painel-github__detalhes code { font: inherit; color: var(--color-pink); }
+.painel-sinal__onda { display: flex; align-items: center; gap: 3px; height: 48px; margin: 7px 0 14px; overflow: hidden; }
+.painel-sinal__onda i { flex: 1; background: linear-gradient(var(--color-pink), var(--color-cyan)); opacity: 0.65; transform-origin: center; animation: sinal-ondular 3.2s ease-in-out infinite alternate; animation-delay: var(--atraso); }
+@keyframes sinal-ondular { from { transform: scaleY(0.4); } to { transform: scaleY(1); } }
+.portfolio-identidade { color: var(--color-muted); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 2px; }
+.portfolio-identidade__codigo { height: 22px; width: 96px; margin: 12px 0 6px; opacity: 0.4; background: repeating-linear-gradient(90deg, var(--color-muted) 0 1px, transparent 1px 3px, var(--color-muted) 3px 5px, transparent 5px 7px, var(--color-muted) 7px 8px, transparent 8px 12px); }
+@media (max-width: 1120px) {
+  .paineis-laterais { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+}
+@media (max-width: 760px) {
+  .paineis-laterais { grid-row: 4; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .painel-sinal, .portfolio-identidade { display: none; }
+}
+@media (max-width: 480px) { .paineis-laterais { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .painel-sinal__onda i { animation: none; } }
+
+.painel-visitas__total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; }
+.painel-visitas__total strong { color: var(--color-cyan); font-size: 1.7rem; font-weight: 400; letter-spacing: -0.04em; }
+.painel-visitas__total span { color: var(--color-muted); font-size: 0.5625rem; }
+.painel-visitas__grafico { display: flex; align-items: flex-end; gap: 3px; height: 40px; margin-top: 15px; }
+.painel-visitas__grafico span { flex: 1; background: var(--color-cyan); opacity: 0.65; }
+.painel-visitas__grafico span[data-vazio="true"] { background: var(--color-line); opacity: 1; }
+.painel-visitas__periodo { display: flex; justify-content: space-between; margin: 8px 0 20px; color: var(--color-muted); font-size: 0.625rem; }
+.painel-visitas__subtitulo { color: var(--color-pink); font-size: 0.625rem; font-weight: 400; }
+.painel-visitas__recentes { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.painel-visitas__recentes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 0.625rem; }
+.painel-visitas__recentes li span { overflow-wrap: anywhere; }
+.painel-visitas__recentes time { color: var(--color-muted); }
+@media (max-width: 760px) { .painel-visitas { grid-row: 3; } }

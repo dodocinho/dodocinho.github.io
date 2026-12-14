@@ -12,6 +12,7 @@ import { instalacoes } from "./data/instalacoes";
 import type { PortfolioEntryId } from "./data/portfolio";
 import { useLocale } from "./i18n/useLocale";
 import Routes from "./routes";
+import PainelVisitas from "./components/PaineisLaterais/PainelVisitas";
 import "./App.css";
 
 function App() {
@@ -31,7 +32,10 @@ function App() {
       <Routes />
       <CabecalhoSite />
       <div className="portfolio-workspace">
-        <ArvoreProjetos selectedEntry={selectedEntry} onSelect={setSelectedEntry} />
+        <div className="portfolio-left">
+          <ArvoreProjetos selectedEntry={selectedEntry} onSelect={setSelectedEntry} />
+          <PainelVisitas />
+        </div>
         <main className="portfolio-content" aria-label={messages.contentLabel}>
           {selectedEntry === "home" && <VisaoGeral />}
           {selectedEntry === "brisas" && <TelaSoftware />}
