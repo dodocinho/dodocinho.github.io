@@ -5,6 +5,11 @@ export type ResumoVisitas = {
   ultimas24h: number;
   horas: { inicio: string; total: number }[];
   recentes: { pais: string | null; cidade: string | null; hora: string }[];
+  origens: {
+    total: number;
+    paises: { pais: string | null; total: number }[];
+    cidades: { pais: string | null; cidade: string | null; total: number }[];
+  };
   geradoEm: string;
 };
 export type ResultadoVisitas =
@@ -19,12 +24,22 @@ export function validarResumo(valor: unknown): valor is ResumoVisitas {
   const r = valor as ResumoVisitas;
   const numero = (n: unknown) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
   const data = (d: unknown) => typeof d === "string" && Number.isFinite(Date.parse(d));
+  const pais = (p: unknown) => p === null || (typeof p === "string" && /^[A-Z]{2}$/.test(p));
+  const cidade = (c: unknown) => c === null || (typeof c === "string" && c.length <= 80);
+  const origens = r.origens;
   return numero(r.total) && numero(r.ultimas24h) && r.ultimas24h <= r.total && data(r.geradoEm)
     && Array.isArray(r.horas) && r.horas.length === 24 && r.horas.every(h => h && data(h.inicio) && numero(h.total))
     && r.horas.reduce((soma, h) => soma + h.total, 0) === r.ultimas24h
     && Array.isArray(r.recentes) && r.recentes.length <= 4 && r.recentes.every(v => v && data(v.hora)
-      && (v.pais === null || (typeof v.pais === "string" && /^[A-Z]{2}$/.test(v.pais)))
-      && (v.cidade === null || (typeof v.cidade === "string" && v.cidade.length <= 80)));
+      && pais(v.pais) && cidade(v.cidade))
+    && !!origens && numero(origens.total) && origens.total <= r.total
+    && Array.isArray(origens.paises) && origens.paises.length <= 10
+    && origens.paises.every(p => p && pais(p.pais) && numero(p.total) && p.total > 0)
+    && origens.paises.reduce((soma, p) => soma + p.total, 0) <= origens.total
+    && Array.isArray(origens.cidades) && origens.cidades.length <= 10
+    && origens.cidades.every(c => c && pais(c.pais) && cidade(c.cidade) && (c.cidade === null || c.cidade.trim().length > 0) && numero(c.total) && c.total > 0)
+    && origens.cidades.reduce((soma, c) => soma + c.total, 0) <= origens.total
+    && (origens.total === 0 || (origens.paises.length > 0 && origens.cidades.length > 0));
 }
 
 function obterSessao(): string | null {

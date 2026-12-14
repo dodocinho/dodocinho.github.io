@@ -51,4 +51,14 @@
 .painel-visitas__recentes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 0.625rem; }
 .painel-visitas__recentes li span { overflow-wrap: anywhere; }
 .painel-visitas__recentes time { color: var(--color-muted); }
+.painel-visitas__historico { margin-top: 20px; padding-top: 4px; border-top: 1px dashed var(--color-line); }
+.painel-visitas__resumo-historico { margin: 0; color: var(--color-muted); font-size: 0.625rem; line-height: 1.7; }
+.painel-visitas__resumo-historico strong { color: var(--color-cyan); font-weight: 400; }
+.painel-visitas__grupo { margin: 16px 0 9px; color: var(--color-muted); font-size: 0.5625rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; }
+.painel-visitas__origens { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.painel-visitas__origens li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 0.625rem; line-height: 1.6; }
+.painel-visitas__origens li > span { overflow-wrap: anywhere; }
+.painel-visitas__origens small { display: block; color: var(--color-muted); font-size: 0.5625rem; }
+.painel-visitas__origens strong { color: var(--color-cyan); font-weight: 400; font-variant-numeric: tabular-nums; }
+.painel-visitas__sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 760px) { .painel-visitas { grid-row: 3; } }

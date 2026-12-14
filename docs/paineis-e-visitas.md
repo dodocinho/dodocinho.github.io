@@ -36,7 +36,7 @@ Os totais por país são calculados somando suas cidades, incluindo sessões sem
 - `paises`: até dez países com mais sessões, com `pais` e `total`;
 - `cidades`: até dez combinações com mais sessões, com `pais`, `cidade` e `total`.
 
-O limite vale apenas para o resumo da API; todas as combinações continuam no banco. A interface atual continua mostrando os acessos recentes. Para consultar o histórico completo no D1:
+O limite vale apenas para o resumo da API; todas as combinações continuam no banco. Além dos acessos recentes, o painel mostra o histórico acumulado em listas por país e por cidade, com até dez entradas em cada uma e contagens de sessões. Nomes de países e rótulos acompanham pt/en/es; cidades aparecem com seu país para distinguir nomes iguais. Localizações desconhecidas, histórico vazio e histórico que cobre apenas parte do total têm indicações próprias. O cliente valida os dados de origem antes de exibi-los. Para consultar o histórico completo no D1:
 
 ```sql
 SELECT NULLIF(pais, '') AS pais, SUM(total) AS total

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useLocale } from "../../i18n/useLocale";
 import { consultarVisitas, type ResultadoVisitas } from "../../servicos/visitas";
 import PainelLateral from "./PainelLateral";
@@ -6,6 +6,7 @@ import PainelLateral from "./PainelLateral";
 export default function PainelVisitas() {
   const { messages, locale } = useLocale();
   const t = messages.panels.visitas;
+  const historicoId = useId();
   const [resultado, setResultado] = useState<ResultadoVisitas | null>(null);
   useEffect(() => {
     let ativo = true;
@@ -18,6 +19,7 @@ export default function PainelVisitas() {
   const hora = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" });
   const data = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
   const paises = new Intl.DisplayNames([locale], { type: "region" });
+  const nomePais = (pais: string | null) => pais ? (paises.of(pais) ?? pais) : t.paisDesconhecido;
   const maximo = resumo ? Math.max(1, ...resumo.horas.map(h => h.total)) : 1;
   return (
     <PainelLateral titulo={t.titulo} indicador="↗" classe="painel-visitas" rodape={t.rodape}>
@@ -36,6 +38,28 @@ export default function PainelVisitas() {
             <time dateTime={visita.hora} title={data.format(new Date(visita.hora))}>{hora.format(new Date(visita.hora))}</time>
           </li>)}
         </ul>
+        <section className="painel-visitas__historico" aria-labelledby={historicoId}>
+          <h3 id={historicoId} className="painel-visitas__subtitulo">{t.historico}</h3>
+          <p className="painel-visitas__resumo-historico"><strong>{numeros.format(resumo.origens.total)}</strong> {resumo.origens.total === 1 ? t.totalHistoricoUma : t.totalHistorico}</p>
+          {resumo.origens.total === 0 ? <p className="painel-lateral__nota">{t.historicoVazio}</p> : <>
+            <p className="painel-lateral__nota">{t.limiteHistorico}</p>
+            <h4 className="painel-visitas__grupo">{t.porPais}</h4>
+            <ul className="painel-visitas__origens" aria-label={t.porPais}>
+              {resumo.origens.paises.map(origem => <li key={origem.pais ?? "desconhecido"}>
+                <span>{nomePais(origem.pais)}</span>
+                <strong>{numeros.format(origem.total)}<span className="painel-visitas__sr-only"> {origem.total === 1 ? t.sessao : t.sessoes}</span></strong>
+              </li>)}
+            </ul>
+            <h4 className="painel-visitas__grupo">{t.porCidade}</h4>
+            <ul className="painel-visitas__origens" aria-label={t.porCidade}>
+              {resumo.origens.cidades.map(origem => <li key={JSON.stringify([origem.pais, origem.cidade])}>
+                <span>{origem.cidade ?? t.cidadeDesconhecida}<small>{nomePais(origem.pais)}</small></span>
+                <strong>{numeros.format(origem.total)}<span className="painel-visitas__sr-only"> {origem.total === 1 ? t.sessao : t.sessoes}</span></strong>
+              </li>)}
+            </ul>
+          </>}
+          {resumo.origens.total < resumo.total && <p className="painel-lateral__nota">{t.historicoParcial}</p>}
+        </section>
         <p className="painel-lateral__nota">{t.aproximado}</p>
         <p className="painel-lateral__nota">{t.consulta}: <time dateTime={resumo.geradoEm}>{data.format(new Date(resumo.geradoEm))}</time></p>
       </>}

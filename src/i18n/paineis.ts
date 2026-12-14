@@ -1,6 +1,11 @@
 const pt = {
   visitas: {
     titulo: "Visitas", total: "sessões desde o início", ultimas24h: "Últimas 24h", recentes: "Passaram por aqui",
+    historico: "Histórico acumulado", totalHistorico: "sessões no histórico", sessoes: "sessões",
+    totalHistoricoUma: "sessão no histórico", sessao: "sessão",
+    porPais: "Por país", porCidade: "Por cidade", paisDesconhecido: "País não identificado", cidadeDesconhecida: "Cidade não identificada",
+    limiteHistorico: "Até 10 países e cidades com mais sessões.", historicoVazio: "Ainda não há sessões no histórico.",
+    historicoParcial: "O histórico de origem cobre parte do total de sessões.",
     vazio: "Nenhuma sessão nas últimas 24h.", semLocalizacao: "Local não identificado", aproximado: "Localização e horário aproximados.",
     rodape: "Sessões de 30 min · sem IP no banco", consulta: "Consulta", carregando: "Consultando visitas…",
     semConfiguracao: "O contador ainda não está conectado.", indisponivel: "Não foi possível consultar as visitas agora.",
@@ -23,6 +28,11 @@ const pt = {
 const en: typeof pt = {
   visitas: {
     titulo: "Visits", total: "sessions since the start", ultimas24h: "Last 24h", recentes: "Passed by here",
+    historico: "All-time history", totalHistorico: "sessions in the history", sessoes: "sessions",
+    totalHistoricoUma: "session in the history", sessao: "session",
+    porPais: "By country", porCidade: "By city", paisDesconhecido: "Unknown country", cidadeDesconhecida: "Unknown city",
+    limiteHistorico: "Up to 10 countries and cities with the most sessions.", historicoVazio: "No sessions in the history yet.",
+    historicoParcial: "Location history covers part of the total sessions.",
     vazio: "No sessions in the last 24h.", semLocalizacao: "Unknown location", aproximado: "Approximate location and time.",
     rodape: "30 min sessions · no IP in database", consulta: "Fetched", carregando: "Fetching visits…",
     semConfiguracao: "The counter is not connected yet.", indisponivel: "Could not fetch visits right now.",
@@ -45,6 +55,11 @@ const en: typeof pt = {
 const es: typeof pt = {
   visitas: {
     titulo: "Visitas", total: "sesiones desde el inicio", ultimas24h: "Últimas 24h", recentes: "Pasaron por aquí",
+    historico: "Historial acumulado", totalHistorico: "sesiones en el historial", sessoes: "sesiones",
+    totalHistoricoUma: "sesión en el historial", sessao: "sesión",
+    porPais: "Por país", porCidade: "Por ciudad", paisDesconhecido: "País desconocido", cidadeDesconhecida: "Ciudad desconocida",
+    limiteHistorico: "Hasta 10 países y ciudades con más sesiones.", historicoVazio: "Aún no hay sesiones en el historial.",
+    historicoParcial: "El historial de origen cubre parte del total de sesiones.",
     vazio: "No hay sesiones en las últimas 24h.", semLocalizacao: "Ubicación desconocida", aproximado: "Ubicación y hora aproximadas.",
     rodape: "Sesiones de 30 min · sin IP en la base", consulta: "Consulta", carregando: "Consultando visitas…",
     semConfiguracao: "El contador aún no está conectado.", indisponivel: "No se pudieron consultar las visitas ahora.",
