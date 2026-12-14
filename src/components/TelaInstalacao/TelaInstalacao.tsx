@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+import { urlEntrada } from "../../navegacao/rotasPortfolio";
 import { useEffect, useId, useRef } from "react";
 import { conteudosInstalacoes, instalacoes, type ProjetoInstalacao } from "../../data/instalacoes";
 import { useLocale } from "../../i18n/useLocale";
@@ -7,10 +9,9 @@ import "./TelaInstalacao.css";
 
 type TelaInstalacaoProps = {
   projeto: ProjetoInstalacao;
-  onSelect: (slug: ProjetoInstalacao["slug"]) => void;
 };
 
-export default function TelaInstalacao({ projeto, onSelect }: TelaInstalacaoProps) {
+export default function TelaInstalacao({ projeto }: TelaInstalacaoProps) {
   const { messages } = useLocale();
   const texto = messages.installation;
   const tituloId = useId();
@@ -37,12 +38,12 @@ export default function TelaInstalacao({ projeto, onSelect }: TelaInstalacaoProp
       <GaleriaProjeto key={projeto.slug} projeto={projeto} midias={conteudo.midias} />
       <FichaInstalacao conteudo={conteudo} />
       <nav className="installation__navigation" aria-label={texto.navigation}>
-        <button type="button" onClick={() => onSelect(anterior.slug)}>
+        <Link to={urlEntrada(anterior.slug)}>
           <span>← {texto.previous}</span><strong>{anterior.id} / {anterior.title}</strong>
-        </button>
-        <button type="button" onClick={() => onSelect(proxima.slug)}>
+        </Link>
+        <Link to={urlEntrada(proxima.slug)}>
           <span>{texto.next} →</span><strong>{proxima.id} / {proxima.title}</strong>
-        </button>
+        </Link>
       </nav>
     </article>
   );

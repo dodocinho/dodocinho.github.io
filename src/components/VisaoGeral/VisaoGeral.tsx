@@ -9,7 +9,7 @@ export default function VisaoGeral() {
     <div className="overview">
       <div className="overview__intro">
         <p className="overview__eyebrow">{messages.overview.eyebrow}</p>
-        <h2 className="overview__title">
+        <h2 className="overview__title" tabIndex={-1}>
           {messages.overview.titleStart}<br />
           {messages.overview.titleMiddle} <em>{messages.overview.titleAccent}</em>
         </h2>

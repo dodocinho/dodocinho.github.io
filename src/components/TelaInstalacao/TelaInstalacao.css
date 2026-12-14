@@ -14,15 +14,22 @@
 .installation-info dl div { display: grid; grid-template-columns: minmax(75px, 0.8fr) minmax(0, 1.2fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--color-line); }
 .installation-info dl div:first-child { padding-top: 0; }
 .installation-info dt { color: var(--color-muted); }
-.installation-info dd { margin: 0; overflow-wrap: anywhere; }
+.installation-info dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; line-height: 1.7; }
+.installation-info--stacked { grid-template-columns: minmax(0, 1fr); }
+.installation-info--stacked .installation-info__metadata { padding-top: 22px; border-top: 1px solid var(--color-line); }
+.installation-info--stacked dl div { grid-template-columns: minmax(85px, 0.25fr) minmax(0, 1fr); }
+.installation-info__links { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 0.75rem; }
+.installation-info__links a, .installation-info__description p a { color: var(--color-cyan); text-underline-offset: 4px; }
+.installation-info__links a:hover, .installation-info__description p a:hover { color: var(--color-pink); }
+.installation-info__links a:focus-visible, .installation-info__description p a:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 4px; }
 .installation__navigation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding-top: 16px; border-top: 1px solid var(--color-line); }
-.installation__navigation button { display: grid; gap: 6px; padding: 4px 2px; border: 0; background: transparent; text-align: left; }
-.installation__navigation button:last-child { text-align: right; }
+.installation__navigation a { display: grid; gap: 6px; padding: 4px 2px; border: 0; background: transparent; text-align: left; text-decoration: none; }
+.installation__navigation a:last-child { text-align: right; }
 .installation__navigation span { color: var(--color-muted); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em; }
 .installation__navigation strong { color: var(--color-cyan); font-size: 0.75rem; font-weight: 400; overflow-wrap: anywhere; }
-.installation__navigation button:hover strong { color: var(--color-pink); }
+.installation__navigation a:hover strong { color: var(--color-pink); }
 @media (max-width: 900px) { .installation-info { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 @media (max-width: 760px) { .installation__intro h2 { gap: 10px; scroll-margin-top: 80px; } }
-@media (pointer: coarse) { .installation__navigation button { min-height: 44px; } }
+@media (pointer: coarse) { .installation__navigation a { min-height: 44px; } }
 
 @media (max-width: 360px) { .installation__intro h2 { font-size: 1.5rem; } }

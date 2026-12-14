@@ -22,6 +22,7 @@ const pt = {
     close: "Fechar",
     overview: "visão-geral",
     projects: "projetos/",
+    archive: "índice.md",
     about: "sobre.txt",
     contact: "contato.link",
     categories: {
@@ -29,6 +30,13 @@ const pt = {
       software: { title: "Software audiovisual", directory: "software/" },
       web: { title: "Experimentos web", directory: "web/" },
     },
+  },
+  archive: {
+    title: "Arquivo de projetos",
+    description: "Instalações, ferramentas e imagens em movimento. Abra um projeto para explorar seus registros ou experimentar na tela central.",
+    records: "Registros",
+    interactive: "Interativo",
+    range: "Numeração dos projetos",
   },
   overview: {
     eyebrow: "Laboratório de experimentos visuais",
@@ -123,6 +131,8 @@ const pt = {
     preparing: "Acervo em preparação",
     texts: "Textos",
     mediaError: "Não foi possível abrir este registro.",
+    watchOnVimeo: "Assistir no Vimeo",
+    watchOnYouTube: "Assistir no YouTube",
     credits: "Créditos",
     year: "Ano",
     venue: "Espaço",
@@ -181,6 +191,7 @@ const en: typeof pt = {
     close: "Close",
     overview: "overview",
     projects: "projects/",
+    archive: "index.md",
     about: "about.txt",
     contact: "contact.link",
     categories: {
@@ -188,6 +199,13 @@ const en: typeof pt = {
       software: { title: "Audiovisual software", directory: "software/" },
       web: { title: "Web experiments", directory: "web/" },
     },
+  },
+  archive: {
+    title: "Project archive",
+    description: "Installations, tools and moving images. Open a project to explore its records or try it in the central screen.",
+    records: "Records",
+    interactive: "Interactive",
+    range: "Project numbers",
   },
   overview: {
     eyebrow: "Visual experiments laboratory",
@@ -282,6 +300,8 @@ const en: typeof pt = {
     preparing: "Archive in preparation",
     texts: "Texts",
     mediaError: "This record could not be loaded.",
+    watchOnVimeo: "Watch on Vimeo",
+    watchOnYouTube: "Watch on YouTube",
     credits: "Credits",
     year: "Year",
     venue: "Venue",
@@ -339,6 +359,7 @@ const es: typeof pt = {
     close: "Cerrar",
     overview: "vista-general",
     projects: "proyectos/",
+    archive: "índice.md",
     about: "sobre-mí.txt",
     contact: "contacto.link",
     categories: {
@@ -346,6 +367,13 @@ const es: typeof pt = {
       software: { title: "Software audiovisual", directory: "software/" },
       web: { title: "Experimentos web", directory: "web/" },
     },
+  },
+  archive: {
+    title: "Archivo de proyectos",
+    description: "Instalaciones, herramientas e imágenes en movimiento. Abre un proyecto para explorar sus registros o experimentar en la pantalla central.",
+    records: "Registros",
+    interactive: "Interactivo",
+    range: "Numeración de proyectos",
   },
   overview: {
     eyebrow: "Laboratorio de experimentos visuales",
@@ -440,6 +468,8 @@ const es: typeof pt = {
     preparing: "Archivo en preparación",
     texts: "Textos",
     mediaError: "No se pudo abrir este registro.",
+    watchOnVimeo: "Ver en Vimeo",
+    watchOnYouTube: "Ver en YouTube",
     credits: "Créditos",
     year: "Año",
     venue: "Espacio",

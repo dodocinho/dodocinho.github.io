@@ -100,6 +100,7 @@
   background: transparent;
   color: var(--color-text);
   text-align: left;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
@@ -109,7 +110,7 @@
 }
 
 /* A seleção ocupa o mesmo espaço: não altera bordas, recuos ou peso da fonte. */
-.project-tree__row[aria-current="true"] {
+.project-tree__row[aria-current="page"] {
   background: #7cfef014;
   box-shadow: inset 2px 0 var(--color-cyan);
   color: var(--color-cyan);

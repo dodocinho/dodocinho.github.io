@@ -25,24 +25,23 @@
 }
 
 .portfolio-content {
+  scroll-margin-top: 80px;
   min-width: 0;
 }
+
+.portfolio-left { display: grid; gap: 16px; min-width: 0; }
 
 @media (max-width: 1120px) {
   .portfolio-workspace { grid-template-columns: 254px minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {
+  .portfolio-left { display: contents; }
+  .project-directory { grid-row: 1; }
+  .portfolio-content { grid-row: 2; }
   .portfolio-workspace {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     padding: 12px;
   }
-}
-
-.portfolio-left { display: grid; gap: 16px; min-width: 0; }
-@media (max-width: 760px) {
-  .portfolio-left { display: contents; }
-  .project-directory { grid-row: 1; }
-  .portfolio-content { grid-row: 2; }
 }

@@ -1,0 +1,18 @@
+.project-archive { margin-top: 28px; min-width: 0; }
+.project-archive__header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 13px; border-bottom: 1px solid var(--color-line); }
+.project-archive__header h2 { margin: 0; color: var(--color-text); font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.07em; }
+.project-archive__header h2:focus { outline: none; }
+.project-archive__header > span { flex: none; color: var(--color-muted); font-size: 0.6875rem; }
+.project-archive__group h3 { margin: 20px 0 9px; color: var(--color-muted); font-size: 0.75rem; font-weight: 400; }
+.project-archive__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.project-card { display: block; height: 100%; min-height: 85px; padding: 12px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-text); text-decoration: none; }
+.project-card:hover, .project-card[aria-current="page"] { border-color: #7cfef070; background: #0d1e27; }
+.project-card:focus-visible { outline-offset: 2px; }
+.project-card__meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: var(--color-muted); font-size: 0.625rem; text-transform: uppercase; }
+.project-card__id { color: var(--color-pink); }
+.project-card strong { display: block; font: 500 1.0625rem/1.3 "Space Grotesk", sans-serif; overflow-wrap: anywhere; }
+.project-archive[data-page="true"] { margin-top: 0; padding: 5px 3px 0; }
+.project-archive[data-page="true"] .project-archive__header h2 { color: #e2eceb; font: 500 clamp(1.8rem, 3.6vw, 2.75rem)/1.15 "Space Grotesk", sans-serif; letter-spacing: -0.04em; text-transform: none; }
+.project-archive__path { margin: 0 0 14px; color: var(--color-cyan); font-size: 0.6875rem; letter-spacing: 0.06em; }
+.project-archive__description { max-width: 65ch; margin: 16px 0 24px; color: var(--color-muted); font-size: 0.875rem; line-height: 1.8; }
+@media (max-width: 420px) { .project-archive__cards { grid-template-columns: minmax(0, 1fr); } }
