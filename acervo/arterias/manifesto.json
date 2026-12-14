@@ -1,0 +1,347 @@
+{
+  "projeto": "Artérias",
+  "preservado_em": "2026-12-14",
+  "conteudo": {
+    "ano": 2019,
+    "autoria": [
+      "Dodô Carreira",
+      "Maiana Perdomo",
+      "Gabriel Gariba",
+      "Fran Bitten"
+    ],
+    "fonte_autoria_e_mentoria": "Relato de Dodô nesta conversa, em 14/12/2026.",
+    "exposicao": "Sentidos e Conexões",
+    "periodo_exposicao": [
+      "2019-03-15",
+      "2019-03-30"
+    ],
+    "fonte_exposicao": "https://www.ositio.com.br/aconteceu-aqui/exposio-sentidos-e-conexes",
+    "descricao_visual": "Baseada na inspeção dos dois vídeos do Instagram; não atribui funções específicas aos colaboradores nem deduz software pelas hashtags."
+  },
+  "arquivos": [
+    {
+      "arquivo": "acervo/arterias/arterias-galeria-atelier-digital.jpg",
+      "tamanho_bytes": 52888,
+      "sha256": "2cbabc845c0773e888ab170192f294a01790935cfad670f2003eaf2f189936ed",
+      "fonte": "https://images.squarespace-cdn.com/content/v1/5dc4183e20332b6418d9fbe8/1573238349489-K5D6V7XZ3UXO6CUR4UAH/teaser-exposicao-sentidos-e-conexoes-vimeo-thumbnail-1024x576.jpg",
+      "resolucao": [
+        1024,
+        576
+      ]
+    },
+    {
+      "arquivo": "acervo/arterias/arterias-instagram-BvER_eClv4d.jpg",
+      "tamanho_bytes": 76192,
+      "sha256": "43b4dfb5d49e74a9a954bbd8622fd5d508eae0591e8b79206b07b8257f7b73ce",
+      "fonte": "https://www.instagram.com/p/BvER_eClv4d/",
+      "resolucao": [
+        720,
+        720
+      ]
+    },
+    {
+      "arquivo": "acervo/arterias/arterias-instagram-BvER_eClv4d.mp4",
+      "tamanho_bytes": 6340855,
+      "sha256": "b27118a129541073cd8275037b2d6a92f6653f3fe5aa9ce43e5003364d3dec6d",
+      "fonte": "https://www.instagram.com/p/BvER_eClv4d/",
+      "midia": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 640
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "60.053000"
+        }
+      }
+    },
+    {
+      "arquivo": "acervo/arterias/arterias-instagram-BvH1UvIlbm4.jpg",
+      "tamanho_bytes": 1451,
+      "sha256": "fbaaa6719256343c2e0403c13d1aaa2084238a9f264de2d3adf4bc73fa223f7d",
+      "fonte": "https://www.instagram.com/p/BvH1UvIlbm4/",
+      "resolucao": [
+        720,
+        404
+      ]
+    },
+    {
+      "arquivo": "acervo/arterias/arterias-instagram-BvH1UvIlbm4.mp4",
+      "tamanho_bytes": 3401863,
+      "sha256": "2492f0c17cbdb53b5f13039dc4088c8ff5171d964087bddc3cfe6f67c166985e",
+      "fonte": "https://www.instagram.com/p/BvH1UvIlbm4/",
+      "midia": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 358
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "57.152000"
+        }
+      }
+    },
+    {
+      "arquivo": "acervo/arterias/arterias-portfolio-gabriel-gariba.jpg",
+      "tamanho_bytes": 21364,
+      "sha256": "35d6ceae264cb65721e9df3fa368e9e48a57bfd26897f53bd54f5a105c34221b",
+      "fonte": "https://gabrielgariba.com.br/wp-content/uploads/2024/01/Artboard-1-copy-11.jpg",
+      "resolucao": [
+        460,
+        316
+      ]
+    },
+    {
+      "arquivo": "acervo/arterias/sentidos-e-conexoes-teaser-vimeo-331786678.jpg",
+      "tamanho_bytes": 116060,
+      "sha256": "3bb9d066e541c46485430a21bb911e62e8d239416e2614df2adc59e8bb7e3be3",
+      "fonte": "https://vimeo.com/331786678",
+      "resolucao": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "arquivo": "acervo/arterias/sentidos-e-conexoes-teaser-vimeo-331786678.mp4",
+      "tamanho_bytes": 45496748,
+      "sha256": "fa3d1dc587f9070f1c655d0e9d19294f670489d18d2a1aafca251a0ffb144e28",
+      "fonte": "https://vimeo.com/331786678",
+      "midia": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "91.093333"
+        }
+      }
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/corpo-e-projecao.webp",
+      "tamanho_bytes": 33750,
+      "sha256": "aef08af5af0b04aba5ccbc044256a7608d35320fbbd04c11385ca2ab38622fcc",
+      "resolucao": [
+        640,
+        640
+      ]
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/galeria-atelier-digital.webp",
+      "tamanho_bytes": 35298,
+      "sha256": "d84622b0768307e21fc2fedb52b9a6f69e502340e1c9b0bbf49c86617fac9dd7",
+      "resolucao": [
+        1024,
+        576
+      ]
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/gesto-e-trama.webp",
+      "tamanho_bytes": 20560,
+      "sha256": "0c412b65394c371368892f4b933fa295afa72676794775bff814255b90fae7a3",
+      "resolucao": [
+        640,
+        358
+      ]
+    },
+    {
+      "arquivo": "acervo/arterias/portfolio-gabriel-gariba.webp",
+      "tamanho_bytes": 11702,
+      "sha256": "4383b838c0229122185f5b533e6cfbf4fb8a39b3b57b77d08805b4ef6be58712",
+      "resolucao": [
+        460,
+        316
+      ],
+      "observacao": "Versão estática retirada do site e preservada no acervo em 14/12/2026."
+    },
+    {
+      "arquivo": "public/videos/instalacoes/arterias/registro-instagram-01.mp4",
+      "tamanho_bytes": 6340863,
+      "sha256": "049f8846b167b46e7b2ac658e9dcf8c91032c5a901f08d6caa66d47411c23799",
+      "midia": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 640
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "60.053000"
+        }
+      }
+    },
+    {
+      "arquivo": "public/videos/instalacoes/arterias/registro-instagram-02.mp4",
+      "tamanho_bytes": 3401863,
+      "sha256": "3ff1a3ee62c64043c19bbcb706ba095ac282bdee2fa3ecbf556eeabd2c408cd6",
+      "midia": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 358
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "57.152000"
+        }
+      }
+    },
+    {
+      "arquivo": "public/videos/instalacoes/arterias/teaser-sentidos-e-conexoes.mp4",
+      "tamanho_bytes": 12363176,
+      "sha256": "0cafff4a197d164fd7d8912b14523e183ba7b0feb09806ecea94bef6797d24f2",
+      "midia": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio"
+          }
+        ],
+        "format": {
+          "duration": "91.093000"
+        }
+      }
+    },
+    {
+      "arquivo": "acervo/arterias/arterias-gabriel-gariba.gif",
+      "fonte": "https://gabrielgariba.com.br/wp-content/uploads/2024/01/a21dab77623435.5c8d01dce56a6.gif",
+      "pagina_fonte": "https://gabrielgariba.com.br/project/arterias/",
+      "tamanho_bytes": 4638968,
+      "sha256": "f4aa1dedfbcdf2d2efd451cb09179d3593be5d4cfee2d6e396b8f92cc3bc87d1",
+      "resolucao": [
+        576,
+        348
+      ],
+      "quadros": 147,
+      "loop": 0,
+      "duracao_segundos": 5.88
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/corpo-em-movimento.gif",
+      "fonte": "https://gabrielgariba.com.br/wp-content/uploads/2024/01/a21dab77623435.5c8d01dce56a6.gif",
+      "pagina_fonte": "https://gabrielgariba.com.br/project/arterias/",
+      "tamanho_bytes": 4638968,
+      "sha256": "f4aa1dedfbcdf2d2efd451cb09179d3593be5d4cfee2d6e396b8f92cc3bc87d1",
+      "resolucao": [
+        576,
+        348
+      ],
+      "quadros": 147,
+      "loop": 0,
+      "duracao_segundos": 5.88
+    }
+  ],
+  "derivados": [
+    {
+      "arquivo": "public/videos/instalacoes/arterias/registro-instagram-01.mp4",
+      "origem": "acervo/arterias/arterias-instagram-BvER_eClv4d.mp4",
+      "transformacao": "Remux sem recodificação; MP4 faststart."
+    },
+    {
+      "arquivo": "public/videos/instalacoes/arterias/registro-instagram-02.mp4",
+      "origem": "acervo/arterias/arterias-instagram-BvH1UvIlbm4.mp4",
+      "transformacao": "Remux sem recodificação; MP4 faststart."
+    },
+    {
+      "arquivo": "public/videos/instalacoes/arterias/teaser-sentidos-e-conexoes.mp4",
+      "origem": "acervo/arterias/sentidos-e-conexoes-teaser-vimeo-331786678.mp4",
+      "transformacao": "H.264, 1280 × 720, CRF 24, yuv420p, AAC 128 kb/s, MP4 faststart."
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/corpo-e-projecao.webp",
+      "origem": "acervo/arterias/arterias-instagram-BvER_eClv4d.mp4",
+      "instante_solicitado_segundos": 40,
+      "transformacao": "Fotograma convertido em WebP, qualidade 88."
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/gesto-e-trama.webp",
+      "origem": "acervo/arterias/arterias-instagram-BvH1UvIlbm4.mp4",
+      "instante_solicitado_segundos": 33.333333,
+      "transformacao": "Fotograma convertido em WebP, qualidade 88."
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/galeria-atelier-digital.webp",
+      "origem": "acervo/arterias/arterias-galeria-atelier-digital.jpg",
+      "transformacao": "WebP, qualidade 88, sem redimensionamento."
+    },
+    {
+      "arquivo": "acervo/arterias/portfolio-gabriel-gariba.webp",
+      "origem": "acervo/arterias/arterias-portfolio-gabriel-gariba.jpg",
+      "transformacao": "WebP, qualidade 88, sem redimensionamento."
+    },
+    {
+      "arquivo": "public/images/instalacoes/arterias/corpo-em-movimento.gif",
+      "origem": "acervo/arterias/arterias-gabriel-gariba.gif",
+      "transformacao": "Cópia integral do GIF, preservando os 147 quadros e a repetição contínua."
+    }
+  ],
+  "apresentacao_site": {
+    "atualizada_em": "2026-12-14",
+    "ordem": [
+      "arterias-registro-montagem",
+      "arterias-registro-interacao",
+      "arterias-teaser-exposicao",
+      "arterias-gif-gariba",
+      "arterias-fotograma-corpo"
+    ],
+    "observacao": "Capa da exposição mantida apenas como poster do teaser. Imagem estática do portfólio substituída pelo GIF. Links de Instagram/Vimeo e referências de extração dos fotogramas ficam na documentação do acervo, fora do build público. A imagem Gesto e trama foi retirada da galeria e mantida somente como capa do primeiro vídeo."
+  },
+  "fonte_adicional_gariba": {
+    "pagina": "https://gabrielgariba.com.br/project/arterias/",
+    "gif": "https://gabrielgariba.com.br/wp-content/uploads/2024/01/a21dab77623435.5c8d01dce56a6.gif",
+    "video_incorporado": "https://vimeo.com/324817160",
+    "ano_exibido_na_fonte": 2018,
+    "observacao": "A fonte exibe 2018. A página do portfólio de Dodô mantém 2019, conforme relato dele e datas da exposição confirmadas pelo O Sítio. O Vimeo adicional é preservado apenas como referência; não foi incluído na galeria."
+  }
+}

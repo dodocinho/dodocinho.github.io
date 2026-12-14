@@ -207,6 +207,121 @@ export const conteudosInstalacoes: Record<ProjetoInstalacao["slug"], ConteudoIns
       },
     ],
   },
-  arterias: { ano: null, espaco: null, participacao: null, creditos: null, descricao: [], midias: [] },
+  arterias: {
+    ano: "2019",
+    fichaNoFinal: true,
+    espaco: "Atelier Digital · O Sítio · Florianópolis, SC",
+    participacao: {
+      pt: "Criação colaborativa e mentoria de tecnologia para trabalhos artísticos no Atelier Digital",
+      en: "Collaborative creation and technology mentoring for artistic projects at Atelier Digital",
+      es: "Creación colaborativa y mentoría tecnológica para proyectos artísticos en Atelier Digital",
+    },
+    creditos: {
+      pt: "Dodô Carreira, Maiana Perdomo, Gabriel Gariba e Fran Bitten",
+      en: "Dodô Carreira, Maiana Perdomo, Gabriel Gariba and Fran Bitten",
+      es: "Dodô Carreira, Maiana Perdomo, Gabriel Gariba y Fran Bitten",
+    },
+    descricao: [
+      {
+        pt: "Artérias é uma instalação imersiva e interativa desenvolvida em 2019, durante uma imersão artística no Atelier Digital do O Sítio, em Florianópolis. O projeto nasceu da criação conjunta com Maiana Perdomo, Gabriel Gariba e Fran Bitten.",
+        en: "Artérias is an immersive, interactive installation developed in 2019 during an artistic immersion at O Sítio’s Atelier Digital in Florianópolis, Brazil. The project grew out of a collaboration with Maiana Perdomo, Gabriel Gariba and Fran Bitten.",
+        es: "Artérias es una instalación inmersiva e interactiva desarrollada en 2019 durante una inmersión artística en el Atelier Digital de O Sítio, en Florianópolis, Brasil. El proyecto nació de una creación conjunta con Maiana Perdomo, Gabriel Gariba y Fran Bitten.",
+      },
+      {
+        pt: "O corpo em movimento encontra seu contorno na projeção. Linhas luminosas se ramificam pela parede e se sobrepõem à silhueta de quem participa, formando uma trama que se transforma com os gestos. A presença do visitante passa a compor a imagem da instalação.",
+        en: "The moving body meets its outline in the projection. Luminous lines branch across the wall and overlap the participant’s silhouette, forming a web that changes with each gesture. The visitor’s presence becomes part of the installation’s image.",
+        es: "El cuerpo en movimiento encuentra su contorno en la proyección. Líneas luminosas se ramifican por la pared y se superponen a la silueta de quien participa, formando una trama que cambia con los gestos. La presencia del visitante pasa a componer la imagen de la instalación.",
+      },
+      {
+        pt: "No Atelier Digital, atuei como mentor de tecnologia para trabalhos artísticos. Artérias faz parte dessa experiência de troca e experimentação coletiva, aproximando a criação artística das possibilidades da interação digital.",
+        en: "At Atelier Digital, I mentored artists in the use of technology for their work. Artérias is part of that experience of exchange and collective experimentation, connecting artistic creation with the possibilities of digital interaction.",
+        es: "En Atelier Digital fui mentor de tecnología para trabajos artísticos. Artérias forma parte de esa experiencia de intercambio y experimentación colectiva, acercando la creación artística a las posibilidades de la interacción digital.",
+      },
+      {
+        pt: "A instalação integrou a exposição Sentidos e Conexões, apresentada no O Sítio de 15 a 30 de março de 2019 como resultado do 3º Encontro de Criação Colaborativa em Arte e Tecnologia. A galeria reúne registros de Artérias e o teaser da exposição coletiva.",
+        en: "The installation was part of Sentidos e Conexões, an exhibition held at O Sítio from March 15 to 30, 2019, following the third Collaborative Creation Meeting in Art and Technology. The gallery brings together documentation of Artérias and the group exhibition’s teaser.",
+        es: "La instalación formó parte de Sentidos e Conexões, una exposición presentada en O Sítio del 15 al 30 de marzo de 2019 como resultado del tercer Encuentro de Creación Colaborativa en Arte y Tecnología. La galería reúne registros de Artérias y el teaser de la exposición colectiva.",
+      },
+    ],
+    links: [
+      {
+        url: "https://www.ositio.com.br/atelier-digital",
+        rotulo: { pt: "Atelier Digital — O Sítio", en: "Atelier Digital — O Sítio", es: "Atelier Digital — O Sítio" },
+      },
+      {
+        url: "https://www.ositio.com.br/aconteceu-aqui/exposio-sentidos-e-conexes",
+        rotulo: { pt: "Exposição Sentidos e Conexões", en: "Sentidos e Conexões exhibition", es: "Exposición Sentidos e Conexões" },
+      },
+      {
+        url: "https://gabrielgariba.com.br/project/arterias/",
+        rotulo: { pt: "Portfólio de Gabriel Gariba", en: "Gabriel Gariba’s portfolio", es: "Portafolio de Gabriel Gariba" },
+      },
+    ],
+    midias: [
+      {
+        id: "arterias-registro-montagem",
+        tipo: "video",
+        src: "/videos/instalacoes/arterias/registro-instagram-02.mp4",
+        poster: "/images/instalacoes/arterias/gesto-e-trama.webp",
+        textoAlternativo: {
+          pt: "Artérias: gestos e silhuetas em uma trama de linhas projetadas",
+          en: "Artérias: gestures and silhouettes in a web of projected lines",
+          es: "Artérias: gestos y siluetas en una trama de líneas proyectadas",
+        },
+        legenda: { pt: "Registro de Artérias · março de 2019.", en: "Artérias documentation · March 2019.", es: "Registro de Artérias · marzo de 2019." },
+        creditos: { pt: "Publicado por Gabriel Gariba", en: "Published by Gabriel Gariba", es: "Publicado por Gabriel Gariba" },
+      },
+      {
+        id: "arterias-registro-interacao",
+        tipo: "video",
+        src: "/videos/instalacoes/arterias/registro-instagram-01.mp4",
+        poster: "/images/instalacoes/arterias/corpo-e-projecao.webp",
+        textoAlternativo: {
+          pt: "Participante diante da projeção de seu contorno em azul na instalação Artérias",
+          en: "A participant facing the blue projection of their outline in Artérias",
+          es: "Participante frente a la proyección azul de su contorno en Artérias",
+        },
+        legenda: { pt: "O corpo e seu contorno luminoso · março de 2019.", en: "The body and its luminous outline · March 2019.", es: "El cuerpo y su contorno luminoso · marzo de 2019." },
+        creditos: { pt: "Publicado por Gabriel Gariba", en: "Published by Gabriel Gariba", es: "Publicado por Gabriel Gariba" },
+      },
+      {
+        id: "arterias-teaser-exposicao",
+        tipo: "video",
+        src: "/videos/instalacoes/arterias/teaser-sentidos-e-conexoes.mp4",
+        poster: "/images/instalacoes/arterias/galeria-atelier-digital.webp",
+        textoAlternativo: {
+          pt: "Teaser de Sentidos e Conexões, exposição coletiva com a instalação Artérias",
+          en: "Teaser for Sentidos e Conexões, the group exhibition featuring Artérias",
+          es: "Teaser de Sentidos e Conexões, exposición colectiva con la instalación Artérias",
+        },
+        legenda: { pt: "Sentidos e Conexões · teaser da exposição coletiva, 2019.", en: "Sentidos e Conexões · group exhibition teaser, 2019.", es: "Sentidos e Conexões · teaser de la exposición colectiva, 2019." },
+        creditos: { pt: "O Sítio · Atelier Digital", en: "O Sítio · Atelier Digital", es: "O Sítio · Atelier Digital" },
+      },
+      {
+        id: "arterias-gif-gariba",
+        tipo: "foto",
+        src: "/images/instalacoes/arterias/corpo-em-movimento.gif",
+        textoAlternativo: {
+          pt: "Silhueta em movimento entre linhas luminosas na instalação Artérias",
+          en: "A moving silhouette among luminous lines in the Artérias installation",
+          es: "Silueta en movimiento entre líneas luminosas en la instalación Artérias",
+        },
+        legenda: { pt: "Artérias · corpo em movimento.", en: "Artérias · body in motion.", es: "Artérias · cuerpo en movimiento." },
+        creditos: { pt: "Publicado por Gabriel Gariba", en: "Published by Gabriel Gariba", es: "Publicado por Gabriel Gariba" },
+      },
+      {
+        id: "arterias-fotograma-corpo",
+        tipo: "foto",
+        src: "/images/instalacoes/arterias/corpo-e-projecao.webp",
+        textoAlternativo: {
+          pt: "Participante inclina o corpo diante de sua silhueta azul e de linhas ramificadas",
+          en: "A participant leans toward their blue silhouette and branching lines",
+          es: "Participante inclina el cuerpo frente a su silueta azul y líneas ramificadas",
+        },
+        legenda: { pt: "Corpo e projeção · 2019.", en: "Body and projection · 2019.", es: "Cuerpo y proyección · 2019." },
+        creditos: { pt: "Publicado por Gabriel Gariba", en: "Published by Gabriel Gariba", es: "Publicado por Gabriel Gariba" },
+      },
+    ],
+  },
   "corpo-expandido": { ano: null, espaco: null, participacao: null, creditos: null, descricao: [], midias: [] },
 };

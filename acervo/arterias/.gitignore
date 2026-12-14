@@ -1,0 +1,4 @@
+# Cópias de preservação; as versões para o site ficam em public/videos/.
+/*.mp4
+# Metadados brutos incluem URLs temporárias de download.
+/*.info.json
