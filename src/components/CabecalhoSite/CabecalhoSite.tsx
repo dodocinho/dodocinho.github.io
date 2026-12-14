@@ -1,5 +1,4 @@
 import { useLocale } from "../../i18n/useLocale";
-import SeletorIdioma from "../SeletorIdioma/SeletorIdioma";
 import LogoGlitch from "../LogoGlitch/LogoGlitch";
 import "./CabecalhoSite.css";
 
@@ -20,7 +19,6 @@ export default function CabecalhoSite() {
         <span>D/OS</span>
         <span className="site-header__volume">Vol. 002</span>
       </div>
-      <SeletorIdioma />
     </header>
   );
 }

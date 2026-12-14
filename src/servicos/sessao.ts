@@ -1,8 +1,9 @@
 import { enderecoVisitas } from "./enderecoVisitas";
 
-export type IpSessao =
+export type IpSessao = (
   | { estado: "pronto"; ip: string }
-  | { estado: "carregando" | "semConfiguracao" | "indisponivel" };
+  | { estado: "carregando" | "semConfiguracao" | "indisponivel" }
+) & { pais?: string | null };
 
 // Apenas memória da página: nenhum IP vai para localStorage/sessionStorage.
 let consulta: Promise<IpSessao> | null = null;
@@ -29,8 +30,10 @@ async function buscarIpSessao(): Promise<IpSessao> {
     });
     if (!resposta.ok) throw new Error("Sessão indisponível");
     const dados: unknown = await resposta.json();
-    if (!dados || typeof dados !== "object" || !("ip" in dados) || !validarIp(dados.ip)) throw new Error("IP indisponível");
-    return { estado: "pronto", ip: dados.ip };
+    if (!dados || typeof dados !== "object") throw new Error("Sessão inválida");
+    const pais = "pais" in dados && typeof dados.pais === "string" && /^[A-Z]{2}$/.test(dados.pais) && dados.pais !== "XX" ? dados.pais : null;
+    if (!("ip" in dados) || !validarIp(dados.ip)) return { estado: "indisponivel", pais };
+    return { estado: "pronto", ip: dados.ip, pais };
   } catch { return { estado: "indisponivel" }; }
   finally { window.clearTimeout(limite); }
 }

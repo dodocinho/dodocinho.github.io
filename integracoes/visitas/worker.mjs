@@ -79,10 +79,11 @@ export default {
     if (request.method === "OPTIONS") return responder(null, 204, origem);
     if (caminho === "/sessao") {
       if (request.method !== "GET") return responder({ erro: "Método não permitido" }, 405, origem);
-      // Devolve o IP desta requisição apenas para quem a fez. Não acessa o D1.
+      // Devolve IP e país desta requisição apenas para quem a fez. Não acessa o D1.
       // O IPv6 original tem prioridade quando a Cloudflare usa Pseudo IPv4.
       const ip = request.headers.get("CF-Connecting-IPv6") ?? request.headers.get("CF-Connecting-IP");
-      return responder({ ip }, 200, origem);
+      const pais = /^[A-Z]{2}$/.test(request.cf?.country ?? "") && request.cf.country !== "XX" ? request.cf.country : null;
+      return responder({ ip, pais }, 200, origem);
     }
     if (!["GET", "POST"].includes(request.method)) return responder({ erro: "Método não permitido" }, 405, origem);
     if (!env.DB) return responder({ erro: "Serviço não configurado" }, 503, origem);

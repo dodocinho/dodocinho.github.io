@@ -149,8 +149,8 @@ test("IP é devolvido só à própria requisição, sem cache e sem acessar o ba
   segunda.headers.set("X-Forwarded-For", "192.0.2.99");
   const [a, b] = await Promise.all([worker.fetch(primeira, env), worker.fetch(segunda, env)]);
   assert.equal(a.status, 200); assert.equal(b.status, 200);
-  assert.deepEqual(await a.json(), { ip: "192.0.2.1" });
-  assert.deepEqual(await b.json(), { ip: "198.51.100.2" });
+  assert.deepEqual(await a.json(), { ip: "192.0.2.1", pais: "BR" });
+  assert.deepEqual(await b.json(), { ip: "198.51.100.2", pais: "BR" });
   assert.equal(a.headers.get("Cache-Control"), "private, no-store");
   assert.equal(a.headers.get("Vary"), "Origin");
   assert.equal(a.headers.get("Set-Cookie"), null);
@@ -162,13 +162,21 @@ test("prioriza IPv6 original; cabeçalho ausente não vira endereço inventado",
   const env = { ORIGENS_PERMITIDAS: "https://portfolio.example" };
   const ipv6 = requisicao({ metodo: "GET", caminho: "/sessao" });
   ipv6.headers.set("CF-Connecting-IPv6", "2001:db8::1");
-  assert.deepEqual(await (await worker.fetch(ipv6, env)).json(), { ip: "2001:db8::1" });
+  assert.deepEqual(await (await worker.fetch(ipv6, env)).json(), { ip: "2001:db8::1", pais: "BR" });
   const ausente = requisicao({ metodo: "GET", caminho: "/sessao" });
   ausente.headers.delete("CF-Connecting-IP");
   ausente.headers.set("X-Forwarded-For", "192.0.2.99");
-  assert.deepEqual(await (await worker.fetch(ausente, env)).json(), { ip: null });
+  assert.deepEqual(await (await worker.fetch(ausente, env)).json(), { ip: null, pais: "BR" });
 });
 
+test("país da sessão vem dos metadados Cloudflare e trata localização desconhecida", async () => {
+  const env = { ORIGENS_PERMITIDAS: "https://portfolio.example", get DB() { throw new Error("Não deve consultar D1"); } };
+  for (const [country, esperado] of [["BR", "BR"], ["US", "US"], ["XX", null], ["T1", null], [undefined, null], ["Brasil", null]]) {
+    const request = requisicao({ metodo: "GET", caminho: "/sessao?pais=BR", cf: { country } });
+    request.headers.set("CF-IPCountry", "BR");
+    assert.equal((await (await worker.fetch(request, env)).json()).pais, esperado);
+  }
+});
 
 test("totais por origem sobrevivem à exclusão de todas as sessões e a limpezas repetidas", async () => {
   const { env, sqlite } = ambiente();

@@ -26,7 +26,6 @@ function lerSessao() {
     navegador: identificarNavegador(navigator.userAgent),
     sistema: identificarSistema(navigator.userAgent, navigator.maxTouchPoints),
     janela: `${window.innerWidth} × ${window.innerHeight}`,
-    idioma: navigator.language,
     online: navigator.onLine,
   };
 }
@@ -41,7 +40,7 @@ export function useSessao() {
   }, []);
   useEffect(() => {
     const atualizar = () => setSessao(lerSessao());
-    const eventos = ["resize", "online", "offline", "languagechange"];
+    const eventos = ["resize", "online", "offline"];
     eventos.forEach(evento => window.addEventListener(evento, atualizar));
     atualizar();
     return () => eventos.forEach(evento => window.removeEventListener(evento, atualizar));
